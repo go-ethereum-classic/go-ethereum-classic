@@ -30,6 +30,7 @@ Available commands are:
 
 	install    [ -arch architecture ] [ -cc compiler ] [ packages... ] -- builds packages and executables
 	test       [ -coverage ] [ packages... ]                           -- runs the tests
+	etc-spec-fixtures [ -cachedir dir ]                                -- fetches only the ETC execution-spec-tests fixtures
 
 	keeper     [ -dlgo ]
 	keeper-archive [ -signer key-envvar ] [ -signify key-envvar ] [ -upload dest ]
@@ -71,7 +72,6 @@ import (
 var (
 	goModules = []string{
 		".",
-		"./cmd/keeper",
 	}
 
 	// Files that end up in the geth-alltools*.zip archive (and the NSIS installer
@@ -193,6 +193,9 @@ var (
 
 	// This is where the tests should be unpacked.
 	executionSpecTestsDir = "tests/spec-tests"
+
+	// Ethereum Classic execution-spec-tests fixtures
+	etcSpecTestsDir = "tests/spec-tests-etc"
 )
 
 var GOBIN, _ = filepath.Abs(filepath.Join("build", "bin"))
@@ -240,6 +243,8 @@ func main() {
 		doInstall(os.Args[2:])
 	case "test":
 		doTest(os.Args[2:])
+	case "etc-spec-fixtures":
+		doETCSpecFixtures(os.Args[2:])
 	case "lint":
 		doLint(os.Args[2:])
 	case "check_generate":
@@ -433,6 +438,7 @@ func doTest(cmdline []string) {
 	// Get test fixtures.
 	if !*short {
 		downloadSpecTestFixtures(csdb, *cachedir)
+		downloadETCSpecTestFixtures(csdb, *cachedir)
 	}
 
 	// Configure the toolchain.
@@ -496,6 +502,33 @@ func downloadSpecTestFixtures(csdb *download.ChecksumDB, cachedir string) string
 		log.Fatal(err)
 	}
 	return filepath.Join(cachedir, base)
+}
+
+// doETCSpecFixtures fetches the ETC fixtures alone, for CI jobs that run the
+// tests with plain `go test` and have no room for upstream's fixtures.
+func doETCSpecFixtures(cmdline []string) {
+	cachedir := flag.String("cachedir", "./build/cache", "directory for caching downloads")
+	flag.CommandLine.Parse(cmdline)
+	downloadETCSpecTestFixtures(download.MustLoadChecksums("build/checksums.txt"), *cachedir)
+}
+
+// downloadETCSpecTestFixtures downloads and extracts the Ethereum Classic
+// execution-spec-tests fixtures. Their release asset is also named
+// fixtures.tar.gz, so it is cached as fixtures_etc.tar.gz, the name its
+// checksum is listed under.
+func downloadETCSpecTestFixtures(csdb *download.ChecksumDB, cachedir string) {
+	archivePath := filepath.Join(cachedir, "fixtures_etc.tar.gz")
+	u, err := csdb.FindURL(filepath.Base(archivePath))
+	if err != nil {
+		log.Fatal(err)
+	}
+	u = u[:strings.LastIndex(u, "/")+1] + "fixtures.tar.gz"
+	if err := csdb.DownloadFile(u, archivePath); err != nil {
+		log.Fatal(err)
+	}
+	if err := build.ExtractArchive(archivePath, etcSpecTestsDir); err != nil {
+		log.Fatal(err)
+	}
 }
 
 // doCheckGenerate ensures that re-generating generated files does not cause
