@@ -377,7 +377,8 @@ type BlockChain struct {
 	stopping      atomic.Bool // false if chain is running, true when stopped
 	procInterrupt atomic.Bool // interrupt signaler for block processing
 
-	forker *ForkChoice // ETC: PoW fork choice (nil for non-PoW chains)
+	forker      *ForkChoice  // ETC: PoW fork choice (nil for non-PoW chains)
+	messEnabled atomic.Int32 // ETC: MESS runtime activation state (per-chain, not global)
 
 	prefetchLock sync.Mutex     // Orders prefetcher launches against shutdown
 	prefetchWg   sync.WaitGroup // Tracks running block prefetchers
@@ -458,6 +459,9 @@ func NewBlockChain(db ethdb.Database, genesis *Genesis, engine consensus.Engine,
 	bc.validator = NewBlockValidator(chainConfig, bc)
 	bc.prefetcher = newStatePrefetcher(chainConfig, bc.hc)
 	bc.processor = NewStateProcessor(bc.hc)
+	if chainConfig.IsPow() {
+		bc.forker = NewForkChoiceWithMESS(bc, nil)
+	}
 
 	genesisHeader := bc.GetHeaderByNumber(0)
 	if genesisHeader == nil {
@@ -3175,7 +3179,7 @@ func (bc *BlockChain) InsertHeaderChain(chain []*types.Header, checkFreq int) (i
 	}
 	defer bc.chainmu.Unlock()
 
-	_, err := bc.hc.InsertHeaderChain(chain, start)
+	_, err := bc.hc.InsertHeaderChain(chain, start, bc.forker)
 	return 0, err
 }
 
