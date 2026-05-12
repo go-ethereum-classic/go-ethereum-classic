@@ -17,6 +17,7 @@
 package forkid
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/ethereum/go-ethereum/core"
@@ -97,6 +98,53 @@ func TestCreationETC(t *testing.T) {
 		for i, ttt := range tt.cases {
 			if have := NewID(tt.config, tt.genesis, ttt.head, ttt.time); have != ttt.want {
 				t.Errorf("%s case %d (head %d): fork ID mismatch: have %x, want %x", tt.name, i, ttt.head, have, ttt.want)
+			}
+		}
+	}
+}
+
+// TestETCGenesisFormatForkID checks that a chain config read from the Ethereum
+// Classic genesis format has the fork IDs of the preset: Mordor read from a
+// file, and the mainnet preset with what the format sets differently (the
+// network ID, and no MESS).
+func TestETCGenesisFormatForkID(t *testing.T) {
+	mordor := new(core.Genesis)
+	err := core.DecodeGenesis(strings.NewReader(`{
+		"config": {
+			"chainId": 63, "networkId": 7, "homesteadBlock": 0, "gasRepriceBlock": 0,
+			"dieHardBlock": 0, "gothamBlock": 0, "defuseDifficultyBombBlock": 0,
+			"atlantisBlock": 0, "aghartaBlock": 301243, "phoenixBlock": 999983,
+			"thanosBlock": 2520000, "magnetoBlock": 3985893, "mystiqueBlock": 5520000,
+			"spiralBlock": 9957000, "ecip1017EraRounds": 2000000
+		},
+		"timestamp": "0x5d9676db",
+		"extraData": "0x70686f656e697820636869636b656e206162737572642062616e616e61",
+		"gasLimit": "0x2fefd8",
+		"difficulty": "0x20000",
+		"alloc": {}
+	}`), mordor)
+	if err != nil {
+		t.Fatal(err)
+	}
+	mainnet := *params.ClassicChainConfig
+	mainnet.NetworkID = 1
+	mainnet.ECBP1100Transition, mainnet.ECBP1100DeactivateTransition = nil, nil
+	classic := core.DefaultClassicGenesisBlock().ToBlock()
+	tests := []struct {
+		name           string
+		config, preset *params.ChainConfig
+		genesis, want  *types.Block
+	}{
+		{"mordor", mordor.Config, params.MordorChainConfig, mordor.ToBlock(), core.DefaultMordorGenesisBlock().ToBlock()},
+		{"classic", &mainnet, params.ClassicChainConfig, classic, classic},
+	}
+	for _, tt := range tests {
+		forks, _ := gatherForks(tt.preset, 0)
+		for _, fork := range forks {
+			for _, head := range []uint64{fork - 1, fork} {
+				if have, want := NewID(tt.config, tt.genesis, head, 0), NewID(tt.preset, tt.want, head, 0); have != want {
+					t.Errorf("%s: fork ID at block %d is %x, the preset's %x", tt.name, head, have, want)
+				}
 			}
 		}
 	}
