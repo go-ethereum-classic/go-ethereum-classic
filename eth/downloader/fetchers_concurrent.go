@@ -175,7 +175,16 @@ func (d *Downloader) concurrentFetch(queue typedQueue) error {
 
 	// Prepare the queue and fetch block parts until the block header fetcher's done
 	finished := false
+
+	d.cancelLock.RLock()
+	beaconMode := d.cancelPeer == ""
+	d.cancelLock.RUnlock()
+
 	for {
+		// Short circuit if we lost all our peers
+		if d.peers.Len() == 0 && !beaconMode {
+			return errNoPeers
+		}
 		// If there's nothing more to fetch, wait or terminate
 		if queue.pending() == 0 {
 			if len(pending) == 0 && finished {
@@ -188,6 +197,10 @@ func (d *Downloader) concurrentFetch(queue typedQueue) error {
 				caps     []int
 				capacity int // Estimated aggregate items/s across all peers
 				ranged   int // Peers whose announced block range excludes the next block
+			)
+			var (
+				progressed bool
+				remaining  = queue.pending()
 			)
 			next, queued := queue.next()
 			for _, peer := range d.peers.AllPeers() {
@@ -215,6 +228,16 @@ func (d *Downloader) concurrentFetch(queue typedQueue) error {
 						// stall the sync.
 						peer.log.Warn("Peer stalling, dropping", "waited", common.PrettyDuration(waited))
 						d.dropPeer(peer.id)
+
+						// If this peer was the master peer, abort sync immediately
+						d.cancelLock.RLock()
+						master := peer.id == d.cancelPeer
+						d.cancelLock.RUnlock()
+
+						if master {
+							d.cancel()
+							return errTimeout
+						}
 					}
 				}
 			}
@@ -234,14 +257,17 @@ func (d *Downloader) concurrentFetch(queue typedQueue) error {
 				if throttled {
 					break
 				}
-				if queued := queue.pending(); queued == 0 {
+				if remaining = queue.pending(); remaining == 0 {
 					stats.starved.Mark(1)
 					break
 				}
 				// Reserve a chunk of fetches for a peer. A nil can mean either that
 				// no more headers are available, or that the peer is known not to
 				// have them.
-				request, _, throttle := queue.reserve(peer, queue.capacity(peer, targetRTT))
+				request, progress, throttle := queue.reserve(peer, queue.capacity(peer, targetRTT))
+				if progress {
+					progressed = true
+				}
 				if throttle {
 					throttled = true
 					stats.throttled.Mark(1)
@@ -280,6 +306,12 @@ func (d *Downloader) concurrentFetch(queue typedQueue) error {
 			stats.stalePeers.Update(int64(len(stales)))
 			stats.rangedPeers.Update(int64(ranged))
 			stats.capacity.Update(int64(capacity))
+
+			// Make sure that we have peers available for fetching. If all peers have been tried
+			// and all failed throw an error
+			if !progressed && !throttled && len(pending) == 0 && len(idles) == d.peers.Len() && remaining > 0 && !beaconMode {
+				return errPeersUnavailable
+			}
 		}
 		// Wait for something to happen
 		select {
