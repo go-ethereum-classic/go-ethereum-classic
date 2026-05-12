@@ -363,6 +363,8 @@ func New(stack *node.Node, config *ethconfig.Config) (*Ethereum, error) {
 		SnapV2:           config.SnapV2,
 		FetchProbability: config.BlobPool.FetchProbability,
 		IsPow:            eth.blockchain.Config().IsPow(),
+		MESSForceEnable:  config.MESSForceEnable,
+		MESSForceDisable: config.MESSForceDisable,
 	}); err != nil {
 		return nil, err
 	}

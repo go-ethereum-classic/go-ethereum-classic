@@ -129,6 +129,8 @@ type handlerConfig struct {
 	SnapV2           *bool                  // Snap/2 state syncer: on, off, or nil for automatic
 	FetchProbability uint64                 // Full blob fetch probability for sparse blobpool (blobFetcher)
 	IsPow            bool                   // Whether this is a perpetual PoW chain (uses TD-based sync)
+	MESSForceEnable  bool                   // Force enable MESS (ECBP-1100) artificial finality
+	MESSForceDisable bool                   // Force disable MESS (ECBP-1100) artificial finality
 }
 
 // snapV2AutoDelay is how long Amsterdam must have been active before the snap/2
@@ -168,6 +170,9 @@ type handler struct {
 
 	synced atomic.Bool // Flag whether we're considered synchronised (enables transaction processing)
 	isPow  bool        // Whether this is a perpetual PoW chain (uses TD-based sync)
+
+	messForceEnable  bool // Force enable MESS (emergency override)
+	messForceDisable bool // Force disable MESS (never enable)
 
 	database ethdb.Database
 	txpool   txPool
@@ -218,6 +223,9 @@ func newHandler(config *handlerConfig) (*handler, error) {
 		handlerDoneCh:  make(chan struct{}),
 		handlerStartCh: make(chan struct{}),
 		isPow:          config.IsPow,
+
+		messForceEnable:  config.MESSForceEnable,
+		messForceDisable: config.MESSForceDisable,
 	}
 	if config.IsPow {
 		h.eventMux = new(event.TypeMux)
@@ -566,6 +574,9 @@ func (h *handler) Start(maxPeers int) {
 		h.minedBlockSub = h.eventMux.Subscribe(core.NewMinedBlockEvent{})
 		h.wg.Add(1)
 		go h.minedBroadcastLoop()
+		// Start MESS safety loop for stale head detection
+		h.wg.Add(1)
+		go h.messSafetyLoop()
 		log.Info("Starting PoW chain syncer and block fetcher")
 	}
 
