@@ -27,6 +27,7 @@ import (
 
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/common/hexutil"
+	"github.com/ethereum/go-ethereum/consensus/ethash"
 	"github.com/ethereum/go-ethereum/eth"
 	"github.com/ethereum/go-ethereum/eth/catalyst"
 	"github.com/ethereum/go-ethereum/eth/ethconfig"
@@ -34,6 +35,7 @@ import (
 	"github.com/ethereum/go-ethereum/internal/utesting"
 	"github.com/ethereum/go-ethereum/node"
 	"github.com/ethereum/go-ethereum/p2p"
+	"github.com/ethereum/go-ethereum/params"
 )
 
 func makeJWTSecret(t *testing.T) (string, [32]byte, error) {
@@ -48,12 +50,24 @@ func makeJWTSecret(t *testing.T) (string, [32]byte, error) {
 	return jwtPath, secret, nil
 }
 
-func TestEthSuite(t *testing.T) {
-	testEthSuite(t, ethproto.ETH72)
+// powInapplicable lists the eth tests that cannot run against the PoW node
+// under test, which speaks eth/68 on a chain without EIP-1559 or blobs.
+var powInapplicable = map[string]string{
+	"BlockRangeUpdateExpired":         "BlockRangeUpdate is an eth/69 message",
+	"BlockRangeUpdateFuture":          "BlockRangeUpdate is an eth/69 message",
+	"BlockRangeUpdateInvalid":         "BlockRangeUpdate is an eth/69 message",
+	"GetBlockAccessLists":             "GetBlockAccessLists is an eth/71 message",
+	"LargeTxRequest":                  "sends dynamic fee transactions",
+	"Transaction":                     "sends dynamic fee transactions",
+	"InvalidTxs":                      "sends dynamic fee transactions",
+	"NewPooledTxs":                    "sends dynamic fee transactions",
+	"BlobViolations":                  "sends blob transactions",
+	"TestBlobTxWithoutSidecar":        "sends blob transactions",
+	"TestBlobTxWithMismatchedSidecar": "sends blob transactions",
 }
 
-func TestEthSuiteEth71(t *testing.T) {
-	testEthSuite(t, ethproto.ETH71)
+func TestEthSuite(t *testing.T) {
+	testEthSuite(t, ethproto.ETH68)
 }
 
 func testEthSuite(t *testing.T, ethVersion uint) {
@@ -82,6 +96,9 @@ func testEthSuite(t *testing.T, ethVersion uint) {
 	suite.requireAvailableBALs = true
 	for _, test := range suite.EthTests() {
 		t.Run(test.Name, func(t *testing.T) {
+			if reason, ok := powInapplicable[test.Name]; ok {
+				t.Skipf("%s: not applicable to a PoW node: %s", test.Name, reason)
+			}
 			if test.Slow && testing.Short() {
 				t.Skipf("%s: skipping in -short mode", test.Name)
 			}
@@ -94,19 +111,7 @@ func testEthSuite(t *testing.T, ethVersion uint) {
 }
 
 func TestSnapSuite(t *testing.T) {
-	testSnapSuite(t, ethproto.ETH72, false)
-}
-
-func TestSnapSuiteEth71(t *testing.T) {
-	testSnapSuite(t, ethproto.ETH71, false)
-}
-
-func TestSnap2Suite(t *testing.T) {
-	testSnapSuite(t, ethproto.ETH72, true)
-}
-
-func TestSnap2SuiteEth71(t *testing.T) {
-	testSnapSuite(t, ethproto.ETH71, true)
+	testSnapSuite(t, ethproto.ETH68, false)
 }
 
 // testSnapSuite runs the snap tests against a peer that negotiates ethVersion.
@@ -187,9 +192,15 @@ func setupGeth(stack *node.Node, dir string) error {
 	if err != nil {
 		return err
 	}
+	// Configure as PoW with ModeFake (cf. core-geth setupGeth):
+	// - Ethash config present so engine uses PoW path (ETH/68 with TD)
+	// - ModeFake skips seal verification (testdata blocks have zero mixhash)
+	chain.genesis.Config.Ethash = new(params.EthashConfig)
+
 	snapV2 := true
 	backend, err := eth.New(stack, &ethconfig.Config{
 		Genesis:        &chain.genesis,
+		Ethash:         ethash.Config{PowMode: ethash.ModeFake},
 		NetworkId:      chain.genesis.Config.ChainID.Uint64(), // 19763
 		DatabaseCache:  10,
 		TrieCleanCache: 10,

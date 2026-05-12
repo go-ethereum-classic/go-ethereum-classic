@@ -49,6 +49,8 @@ func ethProtoLen(version uint) uint64 {
 		return 22
 	case version >= eth.ETH71:
 		return 20
+	case version == eth.ETH68:
+		return 17
 	default:
 		return 18
 	}
