@@ -210,6 +210,8 @@ type queue struct {
 	active *sync.Cond
 	closed bool
 
+	revokeHook func(string) // ETC: called by Revoke under lock to also revoke header requests
+
 	logTime time.Time // Time instance when status was last reported
 }
 
@@ -790,6 +792,9 @@ func (q *queue) Revoke(peerID string) {
 	q.lock.Lock()
 	defer q.lock.Unlock()
 
+	if q.revokeHook != nil {
+		q.revokeHook(peerID)
+	}
 	// A request requeued on timeout, or on the drop that leads here, has already
 	// handed its headers back; pushing them again would have them fetched twice.
 	revoke := func(pendPool map[string]*fetchRequest, taskQueue *prque.Prque[int64, *types.Header]) {
