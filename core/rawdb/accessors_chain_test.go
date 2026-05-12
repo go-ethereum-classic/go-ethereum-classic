@@ -998,7 +998,10 @@ func TestReadAccessListRLPAncientNonCanonical(t *testing.T) {
 		if err := op.AppendRaw(ChainFreezerReceiptTable, 0, types.EncodeBlockReceiptLists([]types.Receipts{nil})[0]); err != nil {
 			return err
 		}
-		return op.AppendRaw(ChainFreezerBALTable, 0, encoded)
+		if err := op.AppendRaw(ChainFreezerBALTable, 0, encoded); err != nil {
+			return err
+		}
+		return op.AppendRaw(ChainFreezerDifficultyTable, 0, nil)
 	}); err != nil {
 		t.Fatalf("failed to write ancient block: %v", err)
 	}

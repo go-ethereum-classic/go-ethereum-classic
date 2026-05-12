@@ -17,8 +17,12 @@
 package core
 
 import (
+	crand "crypto/rand"
 	"errors"
 	"fmt"
+	"math"
+	"math/big"
+	mrand "math/rand"
 	"sync/atomic"
 	"time"
 
@@ -35,6 +39,7 @@ import (
 
 const (
 	headerCacheLimit = 512
+	tdCacheLimit     = 1024 // ETC: cache for TD
 	numberCacheLimit = 2048
 )
 
@@ -63,21 +68,31 @@ type HeaderChain struct {
 	currentHeaderHash common.Hash                  // Hash of the current head of the header chain (prevent recomputing all the time)
 
 	headerCache *lru.Cache[common.Hash, *types.Header]
-	numberCache *lru.Cache[common.Hash, uint64] // most recent block numbers
+	tdCache     *lru.Cache[common.Hash, *big.Int] // most recent total difficulties
+	numberCache *lru.Cache[common.Hash, uint64]   // most recent block numbers
 
 	procInterrupt func() bool
-	engine        consensus.Engine
+
+	rand   *mrand.Rand
+	engine consensus.Engine
 }
 
 // NewHeaderChain creates a new HeaderChain structure. ProcInterrupt points
 // to the parent's interrupt semaphore.
 func NewHeaderChain(chainDb ethdb.Database, config *params.ChainConfig, engine consensus.Engine, procInterrupt func() bool) (*HeaderChain, error) {
+	// Seed a fast but crypto originating random generator
+	seed, err := crand.Int(crand.Reader, big.NewInt(math.MaxInt64))
+	if err != nil {
+		return nil, err
+	}
 	hc := &HeaderChain{
 		config:        config,
 		chainDb:       chainDb,
 		headerCache:   lru.NewCache[common.Hash, *types.Header](headerCacheLimit),
+		tdCache:       lru.NewCache[common.Hash, *big.Int](tdCacheLimit),
 		numberCache:   lru.NewCache[common.Hash, uint64](numberCacheLimit),
 		procInterrupt: procInterrupt,
+		rand:          mrand.New(mrand.NewSource(seed.Int64())),
 		engine:        engine,
 	}
 	hc.genesisHeader = hc.GetHeaderByNumber(0)
@@ -196,6 +211,15 @@ func (hc *HeaderChain) WriteHeaders(headers []*types.Header) (int, error) {
 	if !hc.HasHeader(headers[0].ParentHash, headers[0].Number.Uint64()-1) {
 		return 0, consensus.ErrUnknownAncestor
 	}
+	// Get parent TD for chain sync. For PoW chains (ETC), parent TD must
+	// exist — reject headers without it (cf. core-geth WriteHeaders).
+	// Post-merge chains don't use TD so nil is acceptable. Gate on IsPow()
+	// rather than Ethash != nil so PoS configs that retain an Ethash block
+	// (upstream merge configs) aren't tripped by a missing TD.
+	parentTd := hc.GetTd(headers[0].ParentHash, headers[0].Number.Uint64()-1)
+	if parentTd == nil && hc.config.IsPow() {
+		return 0, consensus.ErrUnknownAncestor
+	}
 	var (
 		inserted    []rawdb.NumberHash // Ephemeral lookup of number/hash for the chain
 		parentKnown = true             // Set to true to force hc.HasHeader check the first iteration
@@ -212,12 +236,22 @@ func (hc *HeaderChain) WriteHeaders(headers []*types.Header) (int, error) {
 			hash = header.Hash()
 		}
 		number := header.Number.Uint64()
+		// Advance the running TD for every header, regardless of whether it
+		// is already known. Otherwise a batch shaped like [known, new] would
+		// persist the new header's TD without the known sibling's difficulty.
+		if parentTd != nil {
+			parentTd = new(big.Int).Add(parentTd, header.Difficulty)
+		}
 
 		// If the parent was not present, store it
 		// If the header is already known, skip it, otherwise store
 		alreadyKnown := parentKnown && hc.HasHeader(hash, number)
 		if !alreadyKnown {
 			rawdb.WriteHeader(batch, header)
+			if parentTd != nil {
+				rawdb.WriteTd(batch, hash, number, parentTd)
+				hc.tdCache.Add(hash, new(big.Int).Set(parentTd))
+			}
 			inserted = append(inserted, rawdb.NumberHash{Number: number, Hash: hash})
 			hc.headerCache.Add(hash, header)
 			hc.numberCache.Add(hash, number)
@@ -275,7 +309,7 @@ func (hc *HeaderChain) writeHeadersAndSetHead(headers []*types.Header) (*headerW
 
 // ValidateHeaderChain verifies that the supplied header chain is contiguous
 // and conforms to consensus rules.
-func (hc *HeaderChain) ValidateHeaderChain(chain []*types.Header) (int, error) {
+func (hc *HeaderChain) ValidateHeaderChain(chain []*types.Header, checkFreq int) (int, error) {
 	// Do a sanity check that the provided chain is actually ordered and linked
 	for i := 1; i < len(chain); i++ {
 		if chain[i].Number.Uint64() != chain[i-1].Number.Uint64()+1 {
@@ -289,8 +323,23 @@ func (hc *HeaderChain) ValidateHeaderChain(chain []*types.Header) (int, error) {
 				parentHash.Bytes()[:4], i, chain[i].Number, hash.Bytes()[:4], chain[i].ParentHash[:4])
 		}
 	}
-	// Start the parallel verifier
-	abort, results := hc.engine.VerifyHeaders(hc, chain)
+
+	// Generate the list of seal verification requests, and start the parallel verifier
+	seals := make([]bool, len(chain))
+	if checkFreq != 0 {
+		// In case of checkFreq == 0 all seals are left false.
+		for i := 0; i <= len(seals)/checkFreq; i++ {
+			index := i*checkFreq + hc.rand.Intn(checkFreq)
+			if index >= len(seals) {
+				index = len(seals) - 1
+			}
+			seals[index] = true
+		}
+		// Last should always be verified to avoid junk.
+		seals[len(seals)-1] = true
+	}
+
+	abort, results := hc.verifyHeaders(chain, seals)
 	defer close(abort)
 
 	// Iterate over the headers and ensure they all check out
@@ -598,6 +647,7 @@ func (hc *HeaderChain) setHead(headBlock uint64, headTime uint64, updateFn Updat
 				if delFn != nil {
 					delFn(batch, hash, num)
 				}
+				hc.deleteTd(batch, hash, num)
 				// Remove the hash->number mapping along with the header itself
 				rawdb.DeleteHeader(batch, hash, num)
 			}
@@ -638,6 +688,7 @@ func (hc *HeaderChain) setHead(headBlock uint64, headTime uint64, updateFn Updat
 	}
 	// Clear out any stale content from the caches
 	hc.headerCache.Purge()
+	hc.tdCache.Purge()
 	hc.numberCache.Purge()
 }
 
