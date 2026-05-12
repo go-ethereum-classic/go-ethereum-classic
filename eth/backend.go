@@ -455,7 +455,7 @@ func (s *Ethereum) EngineMaxReorgDepth() uint64        { return s.config.EngineM
 
 // Protocols returns all the currently configured network protocols to start.
 func (s *Ethereum) Protocols() []p2p.Protocol {
-	protos := eth.MakeProtocols((*ethHandler)(s.handler), s.networkID, s.discmix)
+	protos := eth.MakeProtocols((*ethHandler)(s.handler), s.networkID, s.discmix, eth.GetProtocolVersions(s.blockchain.Config().IsPow()))
 	if s.config.SnapshotCache > 0 {
 		// SNAP/2 drops the trie node requests SNAP/1 healing needs, and peers
 		// negotiate the highest shared version, so a node syncing via SNAP/1
