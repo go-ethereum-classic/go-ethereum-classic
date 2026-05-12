@@ -159,6 +159,13 @@ type downloadTesterPeer struct {
 	dropped chan error // signaled when res.Done receives an error
 }
 
+// Head constructs a function to retrieve a peer's current head hash
+// and total difficulty.
+func (dlp *downloadTesterPeer) Head() (common.Hash, *big.Int) {
+	head := dlp.chain.CurrentBlock()
+	return head.Hash(), dlp.chain.GetTd(head.Hash(), head.Number.Uint64())
+}
+
 // balGate delays the body delivery of a set of blocks until their access lists
 // were delivered into the downloader's queue. Access lists are a best-effort
 // component that the queue never waits on, so without external serialization a

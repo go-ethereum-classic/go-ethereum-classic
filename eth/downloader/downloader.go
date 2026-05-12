@@ -20,6 +20,7 @@ package downloader
 import (
 	"errors"
 	"fmt"
+	"math/big"
 	"sort"
 	"sync"
 	"sync/atomic"
@@ -146,11 +147,13 @@ type Downloader struct {
 
 	// State sync
 	pivotHeader *types.Header
+	powPivot    atomic.Pointer[types.Header] // ETC: pivot of the PoW sync, moved by its header fetcher
 
 	snapSyncer     snap.Syncer // snap/1 or snap/2 state syncer, selected at construction
 	stateSyncStart chan *stateSync
 
 	// Cancellation and termination
+	cancelPeer string         // Identifier of the peer currently being used as the master (cancel on drop)
 	cancelCh   chan struct{}  // Channel to cancel mid-flight syncs
 	cancelLock sync.RWMutex   // Lock to protect the cancel channel and peer in delivers
 	cancelWg   sync.WaitGroup // Make sure all fetcher goroutines have exited.
@@ -185,6 +188,9 @@ type BlockChain interface {
 	// CurrentHeader retrieves the head header from the local chain.
 	CurrentHeader() *types.Header
 
+	// GetTd returns the total difficulty of a local block.
+	GetTd(common.Hash, uint64) *big.Int
+
 	// SetHead rewinds the local chain to a new head.
 	SetHead(uint64) error
 
@@ -216,6 +222,9 @@ type BlockChain interface {
 
 	// Config retrieves the chain's fork configuration.
 	Config() *params.ChainConfig
+
+	// InsertHeaderChain inserts a batch of headers into the local chain.
+	InsertHeaderChain([]*types.Header, int) (int, error)
 
 	// InsertHeadersBeforeCutoff inserts a batch of headers before the configured
 	// chain cutoff into the ancient store.
@@ -1049,6 +1058,7 @@ func (d *Downloader) processSnapSyncContent() error {
 		if oldPivot != nil {
 			results = append(append([]*fetchResult{oldPivot}, oldTail...), results...)
 		}
+		d.movePivotPoW(results) // ETC: see downloader_pow.go
 		// The pivot moved, retarget the state sync
 		if !d.committed.Load() && d.pivotHeader.Root != sync.pivot.Root {
 			oldPivot, oldTail = nil, nil
@@ -1092,6 +1102,12 @@ func (d *Downloader) processSnapSyncContent() error {
 // skeleton head.
 func (d *Downloader) movePivotIfStale() error {
 	if d.pivotHeader == nil || d.snapSyncer.FrozenPivot() != nil {
+		return nil
+	}
+	// ETC: a PoW sync has no skeleton, the pivot moves in its header fetcher
+	// and in movePivotPoW.
+	if header := d.powPivot.Load(); header != nil {
+		d.pivotHeader = header
 		return nil
 	}
 	head, tail, _, err := d.skeleton.Bounds()
@@ -1207,6 +1223,7 @@ func (d *Downloader) commitSnapSyncData(results []*fetchResult, stateSync *state
 	}
 	defer importInsertReceiptsTimer.UpdateSince(time.Now())
 
+	// ETC: no seal checks, the header download already checked them sparsely.
 	if index, err := d.blockchain.InsertReceiptChain(blocks, receipts, d.ancientLimit); err != nil {
 		log.Debug("Downloaded item processing failed", "number", results[index].Header.Number, "hash", results[index].Header.Hash(), "err", err)
 		return fmt.Errorf("%w: %v", errInvalidChain, err)
