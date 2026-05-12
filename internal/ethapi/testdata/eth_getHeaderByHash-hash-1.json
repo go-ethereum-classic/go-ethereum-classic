@@ -15,5 +15,6 @@
   "sha3Uncles": "0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347",
   "stateRoot": "0x49564ccda9b624135d5895ecbf8143b267e2eaac2749ef4ff8647893feabc4aa",
   "timestamp": "0xa",
+  "totalDifficulty": "0x1",
   "transactionsRoot": "0xca0ebcce920d2cdfbf9e1dbe90ed3441a1a576f344bd80e60508da814916f4e7"
 }

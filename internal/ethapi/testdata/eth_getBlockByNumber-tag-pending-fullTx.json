@@ -16,6 +16,7 @@
   "size": "0x26a",
   "stateRoot": "0xca16697183bb8f4e0745aab7b1ac80a92bfc91f462459f3576d036696d537340",
   "timestamp": "0x6e",
+  "totalDifficulty": null,
   "transactions": [
     {
       "blockHash": "0x5054a5f11da927cbad0d49689bd55e0b3ce6b6516a66218162451559c7790435",

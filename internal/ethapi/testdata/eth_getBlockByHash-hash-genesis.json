@@ -16,6 +16,7 @@
   "size": "0x200",
   "stateRoot": "0x08c0a4621b80820d1ff6a202cd06d5743da1d7d2cd446c9eb0055d83952a0deb",
   "timestamp": "0x0",
+  "totalDifficulty": "0x1",
   "transactions": [],
   "transactionsRoot": "0x56e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421",
   "uncles": []
