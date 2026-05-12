@@ -68,6 +68,29 @@ func (tt *TransactionTest) validateFork(fork *ttFork) error {
 	return nil
 }
 
+// transactionTestForks are the forks a transaction test is checked against,
+// in order.
+var transactionTestForks = []struct {
+	name    string
+	isMerge bool
+}{
+	{"Frontier", false},
+	{"Homestead", false},
+	{"EIP150", false},
+	{"EIP158", false},
+	{"Byzantium", false},
+	{"Constantinople", false},
+	{"Istanbul", false},
+	{"Berlin", false},
+	{"London", false},
+	{"Paris", true},
+	{"Shanghai", true},
+	{"Cancun", true},
+	{"Prague", true},
+	{"Osaka", true},
+	{"Amsterdam", true},
+}
+
 func (tt *TransactionTest) Run() error {
 	if err := tt.validate(); err != nil {
 		return err
@@ -117,26 +140,7 @@ func (tt *TransactionTest) Run() error {
 		hash = tx.Hash()
 		return sender, hash, requiredGas, nil
 	}
-	for _, testcase := range []struct {
-		name    string
-		isMerge bool
-	}{
-		{"Frontier", false},
-		{"Homestead", false},
-		{"EIP150", false},
-		{"EIP158", false},
-		{"Byzantium", false},
-		{"Constantinople", false},
-		{"Istanbul", false},
-		{"Berlin", false},
-		{"London", false},
-		{"Paris", true},
-		{"Shanghai", true},
-		{"Cancun", true},
-		{"Prague", true},
-		{"Osaka", true},
-		{"Amsterdam", true},
-	} {
+	for _, testcase := range transactionTestForks {
 		expected := tt.Result[testcase.name]
 		if expected == nil {
 			continue
