@@ -755,6 +755,9 @@ func (api *API) blockTraces(ctx context.Context, block *types.Block) ([]*parity.
 	if block.NumberU64() == 0 || block.Difficulty().Sign() == 0 || config.Ethash == nil {
 		return frames, nil
 	}
+	if config.ECIP1017EraRounds != nil && config.ECIP1017EraRounds.Sign() > 0 {
+		return append(frames, ecip1017RewardTraces(config, block)...), nil
+	}
 	reward := big.NewInt(5e18)
 	if config.IsByzantium(block.Number()) {
 		reward = big.NewInt(3e18)

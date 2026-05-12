@@ -295,6 +295,10 @@ func (t *StateTest) RunNoVerify(subtest StateSubtest, vmconfig vm.Config, snapsh
 			// parent - 2 : 0xa as the basefee for 'this' context.
 			baseFee = big.NewInt(0x0a)
 		}
+		if !config.IsEIP1559(new(big.Int)) {
+			// London without EIP-1559 (ETC Mystique), as in core.NewEVMBlockContext
+			baseFee = new(big.Int)
+		}
 	}
 	post := t.json.Post[subtest.Fork][subtest.Index]
 	msg, err := t.json.Tx.toMessage(post, baseFee)
@@ -321,7 +325,7 @@ func (t *StateTest) RunNoVerify(subtest StateSubtest, vmconfig vm.Config, snapsh
 		if err != nil {
 			return st, common.Hash{}, 0, err
 		}
-		if _, err := types.Sender(types.LatestSigner(config), &ttx); err != nil {
+		if _, err := types.Sender(types.MakeSigner(config, block.Number(), block.Time()), &ttx); err != nil {
 			return st, common.Hash{}, 0, err
 		}
 	}
