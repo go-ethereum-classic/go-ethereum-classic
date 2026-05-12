@@ -43,6 +43,7 @@ profile.cov
 .vscode
 
 tests/spec-tests/
+tests/spec-tests-etc/
 
 # binaries
 cmd/abidump/abidump
@@ -57,3 +58,4 @@ cmd/geth/geth
 cmd/rlpdump/rlpdump
 cmd/workload/workload
 cmd/keeper/keeper
+.claude/
