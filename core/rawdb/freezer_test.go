@@ -411,6 +411,10 @@ func TestChainFreezerBALAlignment(t *testing.T) {
 			if err := op.AppendRaw(ChainFreezerReceiptTable, i, payload); err != nil {
 				return err
 			}
+			// ETC: the difficulty table predates BAL, so it is part of the legacy set.
+			if err := op.AppendRaw(ChainFreezerDifficultyTable, i, payload); err != nil {
+				return err
+			}
 		}
 		return nil
 	}); err != nil {
@@ -477,6 +481,9 @@ func TestChainFreezerBALAlignment(t *testing.T) {
 			return err
 		}
 		if err := op.AppendRaw(ChainFreezerReceiptTable, i, payload); err != nil {
+			return err
+		}
+		if err := op.AppendRaw(ChainFreezerDifficultyTable, i, payload); err != nil {
 			return err
 		}
 		if err := op.AppendRaw(ChainFreezerBALTable, i, balPayload); err != nil {
@@ -558,6 +565,7 @@ func TestTruncateHeadBelowGroupTail(t *testing.T) {
 		tables  = []string{
 			ChainFreezerHashTable, ChainFreezerHeaderTable,
 			ChainFreezerBodiesTable, ChainFreezerReceiptTable, ChainFreezerBALTable,
+			ChainFreezerDifficultyTable,
 		}
 	)
 	f, err := NewFreezer(dir, "", false, 2049, chainFreezerTableConfigs)

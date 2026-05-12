@@ -377,6 +377,8 @@ type BlockChain struct {
 	stopping      atomic.Bool // false if chain is running, true when stopped
 	procInterrupt atomic.Bool // interrupt signaler for block processing
 
+	forker *ForkChoice // ETC: PoW fork choice (nil for non-PoW chains)
+
 	prefetchLock sync.Mutex     // Orders prefetcher launches against shutdown
 	prefetchWg   sync.WaitGroup // Tracks running block prefetchers
 
@@ -1313,6 +1315,7 @@ func (bc *BlockChain) ResetWithGenesisBlock(genesis *types.Block) error {
 
 	// Prepare the genesis block and reinitialise the chain
 	batch := bc.db.NewBatch()
+	rawdb.WriteTd(batch, genesis.Hash(), genesis.NumberU64(), genesis.Difficulty()) // ETC: write genesis TD
 	rawdb.WriteBlock(batch, genesis)
 	if err := batch.Write(); err != nil {
 		log.Crit("Failed to write genesis block", "err", err)
@@ -1543,7 +1546,7 @@ func (bc *BlockChain) InsertReceiptChain(blockChain types.Blocks, receiptChain [
 			}
 		}
 	}
-	if n, err := bc.hc.ValidateHeaderChain(headers); err != nil {
+	if n, err := bc.hc.ValidateHeaderChain(headers, 0); err != nil {
 		return n, err
 	}
 	// Hold the mutation lock
@@ -1559,6 +1562,15 @@ func (bc *BlockChain) InsertReceiptChain(blockChain types.Blocks, receiptChain [
 	)
 	// updateHead updates the head header and head snap block flags.
 	updateHead := func(header *types.Header) error {
+		if bc.chainConfig.IsPow() {
+			// Rewind may have occurred, skip in that case.
+			if bc.CurrentHeader().Number.Cmp(header.Number) >= 0 {
+				rawdb.WriteHeadFastBlockHash(bc.db, header.Hash())
+				bc.currentSnapBlock.Store(header)
+				headFastBlockGauge.Update(int64(header.Number.Uint64()))
+			}
+			return nil
+		}
 		batch := bc.db.NewBatch()
 		hash := header.Hash()
 		rawdb.WriteHeadHeaderHash(batch, hash)
@@ -1577,10 +1589,15 @@ func (bc *BlockChain) InsertReceiptChain(blockChain types.Blocks, receiptChain [
 	// this function only accepts canonical chain data. All side chain will be reverted
 	// eventually.
 	writeAncient := func(blockChain types.Blocks, receiptChain []rlp.RawValue) (int, error) {
+		first := blockChain[0]
+		last := blockChain[len(blockChain)-1]
+
 		// Ensure genesis is in the ancient store
 		if blockChain[0].NumberU64() == 1 {
 			if frozen, _ := bc.db.Ancients(); frozen == 0 {
-				writeSize, err := rawdb.WriteAncientBlocks(bc.db, []*types.Block{bc.genesisBlock}, []rlp.RawValue{rlp.EmptyList})
+				// ETC: use PoW version to write real TD
+				td := bc.genesisBlock.Difficulty()
+				writeSize, err := rawdb.WriteAncientBlocksPoW(bc.db, []*types.Block{bc.genesisBlock}, []rlp.RawValue{rlp.EmptyList}, td)
 				if err != nil {
 					log.Error("Error writing genesis to ancients", "err", err)
 					return 0, err
@@ -1589,9 +1606,30 @@ func (bc *BlockChain) InsertReceiptChain(blockChain types.Blocks, receiptChain [
 				log.Info("Wrote genesis to ancients")
 			}
 		}
+		// Before writing the blocks to the ancients, we need to ensure that
+		// they correspond to the what the headerchain 'expects'.
+		// We only check the last block/header, since it's a contiguous chain.
+		if bc.chainConfig.IsPow() && !bc.HasHeader(last.Hash(), last.NumberU64()) {
+			return 0, fmt.Errorf("containing header #%d [%x..] unknown", last.Number(), last.Hash().Bytes()[:4])
+		}
 		// Write all chain data to ancients.
 		start := time.Now()
-		writeSize, err := rawdb.WriteAncientBlocks(bc.db, blockChain, receiptChain)
+		// ETC: use PoW version to write real TD if parent TD is available.
+		// On PoW chains a missing parent TD means the ancestor is unknown
+		// (or the TD store is corrupt); falling back to the no-TD writer
+		// would leave the ancients without difficulty and break sync. Treat
+		// it as an unknown-ancestor error instead.
+		var writeSize int64
+		var err error
+		parentTd := bc.GetTd(blockChain[0].ParentHash(), blockChain[0].NumberU64()-1)
+		if parentTd != nil {
+			td := new(big.Int).Add(parentTd, blockChain[0].Header().Difficulty)
+			writeSize, err = rawdb.WriteAncientBlocksPoW(bc.db, blockChain, receiptChain, td)
+		} else if bc.chainConfig.IsPow() {
+			return 0, consensus.ErrUnknownAncestor
+		} else {
+			writeSize, err = rawdb.WriteAncientBlocks(bc.db, blockChain, receiptChain)
+		}
 		if err != nil {
 			log.Error("Error importing chain data to ancients", "err", err)
 			return 0, err
@@ -1618,6 +1656,30 @@ func (bc *BlockChain) InsertReceiptChain(blockChain types.Blocks, receiptChain [
 		if err := updateHead(blockChain[len(blockChain)-1].Header()); err != nil {
 			return 0, err
 		}
+		if bc.chainConfig.IsPow() {
+			// Delete block data from the main database.
+			var (
+				batch       = bc.db.NewBatch()
+				canonHashes = make(map[common.Hash]struct{}, len(blockChain))
+			)
+			for _, block := range blockChain {
+				canonHashes[block.Hash()] = struct{}{}
+				if block.NumberU64() == 0 {
+					continue
+				}
+				rawdb.DeleteCanonicalHash(batch, block.NumberU64())
+				rawdb.DeleteBlockWithoutNumber(batch, block.Hash(), block.NumberU64())
+			}
+			// Delete side chain hash-to-number mappings.
+			for _, nh := range rawdb.ReadAllHashesInRange(bc.db, first.NumberU64(), last.NumberU64()) {
+				if _, canon := canonHashes[nh.Hash]; !canon {
+					rawdb.DeleteHeader(batch, nh.Hash, nh.Number)
+				}
+			}
+			if err := batch.Write(); err != nil {
+				return 0, err
+			}
+		}
 		stats.processed += int32(len(blockChain))
 		return 0, nil
 	}
@@ -1630,15 +1692,30 @@ func (bc *BlockChain) InsertReceiptChain(blockChain types.Blocks, receiptChain [
 	// silently rewritten. Therefore, no explicit reorg logic is needed.
 	writeLive := func(blockChain types.Blocks, receiptChain []rlp.RawValue) error {
 		batch := bc.db.NewBatch()
+		var ptd *big.Int // ETC: running TD, the batch is not readable before written
 		for i, block := range blockChain {
 			// Short circuit insertion if shutting down or processing failed
 			if bc.insertStopped() {
 				return errInsertionInterrupted
 			}
+			// Short circuit if the owner header is unknown
+			if bc.chainConfig.IsPow() && !bc.HasHeader(block.Hash(), block.NumberU64()) {
+				return fmt.Errorf("containing header #%d [%x..] unknown", block.Number(), block.Hash().Bytes()[:4])
+			}
 			// Write all the data out into the database
 			rawdb.WriteCanonicalHash(batch, block.Hash(), block.NumberU64())
 			rawdb.WriteBlock(batch, block)
 			rawdb.WriteRawReceipts(batch, block.Hash(), block.NumberU64(), receiptChain[i])
+
+			// ETC: Write TD for PoW chains - writeLive doesn't go through
+			// InsertHeaderChain, so TD must be written here
+			if ptd == nil {
+				ptd = bc.GetTd(block.ParentHash(), block.NumberU64()-1)
+			}
+			if ptd != nil {
+				ptd = new(big.Int).Add(block.Difficulty(), ptd)
+				rawdb.WriteTd(batch, block.Hash(), block.NumberU64(), ptd)
+			}
 
 			// Write everything belongs to the blocks into the database. So that
 			// we can ensure all components of body is completed(body, receipts)
@@ -1708,6 +1785,13 @@ func (bc *BlockChain) writeBlockWithoutState(block *types.Block) (err error) {
 		return errInsertionInterrupted
 	}
 	batch := bc.db.NewBatch()
+
+	// Write TD for sidechain blocks
+	if ptd := bc.GetTd(block.ParentHash(), block.NumberU64()-1); ptd != nil {
+		externTd := new(big.Int).Add(block.Difficulty(), ptd)
+		rawdb.WriteTd(batch, block.Hash(), block.NumberU64(), externTd)
+	}
+
 	rawdb.WriteBlock(batch, block)
 	if err := batch.Write(); err != nil {
 		log.Crit("Failed to write block into disk", "err", err)
@@ -1720,6 +1804,15 @@ func (bc *BlockChain) writeBlockWithoutState(block *types.Block) (err error) {
 func (bc *BlockChain) writeKnownBlock(block *types.Block) error {
 	current := bc.CurrentBlock()
 	if block.ParentHash() != current.Hash() {
+		if bc.forker != nil {
+			reorg, err := bc.forker.ReorgNeeded(current, block.Header())
+			if err != nil {
+				return err
+			}
+			if !reorg {
+				return nil
+			}
+		}
 		if err := bc.reorg(current, block.Header()); err != nil {
 			return err
 		}
@@ -1757,6 +1850,11 @@ func (bc *BlockChain) writeBlockWithState(block *types.Block, receipts []*types.
 
 	go func() {
 		start := time.Now()
+		// Calculate and write TD for chain sync (if parent TD exists)
+		if ptd := bc.GetTd(block.ParentHash(), block.NumberU64()-1); ptd != nil {
+			externTd := new(big.Int).Add(block.Difficulty(), ptd)
+			rawdb.WriteTd(batch, block.Hash(), block.NumberU64(), externTd)
+		}
 		rawdb.WriteBlock(batch, block)
 		rawdb.WriteReceipts(batch, block.Hash(), block.NumberU64(), receipts)
 		rawdb.WritePreimages(batch, preimages)
@@ -1864,6 +1962,15 @@ func (bc *BlockChain) writeBlockAndSetHead(block *types.Block, receipts []*types
 
 	// Reorganise the chain if the parent is not the head block
 	if block.ParentHash() != currentBlock.Hash() {
+		if bc.forker != nil {
+			reorg, err := bc.forker.ReorgNeeded(currentBlock, block.Header())
+			if err != nil {
+				return NonStatTy, err
+			}
+			if !reorg {
+				return SideStatTy, nil
+			}
+		}
 		if err := bc.reorg(currentBlock, block.Header()); err != nil {
 			return NonStatTy, err
 		}
@@ -3050,12 +3157,17 @@ Receipts: %v
 // InsertHeaderChain attempts to insert the given header chain in to the local
 // chain, possibly creating a reorg. If an error is returned, it will return the
 // index number of the failing header as well an error describing what went wrong.
-func (bc *BlockChain) InsertHeaderChain(chain []*types.Header) (int, error) {
+//
+// The verify parameter can be used to fine tune whether nonce verification
+// should be done or not. The reason behind the optional check is because some
+// of the header retrieval mechanisms already need to verify nonces, as well as
+// because nonces can be verified sparsely, not needing to check each.
+func (bc *BlockChain) InsertHeaderChain(chain []*types.Header, checkFreq int) (int, error) {
 	if len(chain) == 0 {
 		return 0, nil
 	}
 	start := time.Now()
-	if i, err := bc.hc.ValidateHeaderChain(chain); err != nil {
+	if i, err := bc.hc.ValidateHeaderChain(chain, checkFreq); err != nil {
 		return i, err
 	}
 	if !bc.chainmu.TryLock() {
@@ -3077,7 +3189,7 @@ func (bc *BlockChain) InsertHeadersBeforeCutoff(headers []*types.Header) (int, e
 	// TODO(rjl493456442): Headers before the configured cutoff have already
 	// been verified by the hash of cutoff header. Theoretically, header validation
 	// could be skipped here.
-	if n, err := bc.hc.ValidateHeaderChain(headers); err != nil {
+	if n, err := bc.hc.ValidateHeaderChain(headers, 1); err != nil { // ETC: every seal, as before
 		return n, err
 	}
 	if !bc.chainmu.TryLock() {
@@ -3091,7 +3203,9 @@ func (bc *BlockChain) InsertHeadersBeforeCutoff(headers []*types.Header) (int, e
 		first     = headers[0].Number.Uint64()
 	)
 	if first == 1 && frozen == 0 {
-		_, err := rawdb.WriteAncientBlocks(bc.db, []*types.Block{bc.genesisBlock}, []rlp.RawValue{rlp.EmptyList})
+		// ETC: use PoW version to write real TD
+		td := bc.genesisBlock.Difficulty()
+		_, err := rawdb.WriteAncientBlocksPoW(bc.db, []*types.Block{bc.genesisBlock}, []rlp.RawValue{rlp.EmptyList}, td)
 		if err != nil {
 			log.Error("Error writing genesis to ancients", "err", err)
 			return 0, err
@@ -3101,9 +3215,28 @@ func (bc *BlockChain) InsertHeadersBeforeCutoff(headers []*types.Header) (int, e
 		return 0, fmt.Errorf("headers are gapped with the ancient store, first: %d, ancient: %d", first, frozen)
 	}
 
+	// ETC: compute parent TD for the header chain and use PoW version if
+	// available. On PoW chains a missing parent TD is corruption / unknown
+	// ancestor; the no-TD writer would leave the freezer inconsistent.
+	var td *big.Int
+	if first == 1 {
+		td = new(big.Int).Add(bc.genesisBlock.Difficulty(), headers[0].Difficulty)
+	} else {
+		parentTd := bc.GetTd(headers[0].ParentHash, first-1)
+		if parentTd != nil {
+			td = new(big.Int).Add(parentTd, headers[0].Difficulty)
+		}
+	}
 	// Write headers to the ancient store, with block bodies and receipts set to nil
 	// to ensure consistency across tables in the freezer.
-	_, err := rawdb.WriteAncientHeaderChain(bc.db, headers)
+	var err error
+	if td != nil {
+		_, err = rawdb.WriteAncientHeaderChainPoW(bc.db, headers, td)
+	} else if bc.chainConfig.IsPow() {
+		return 0, consensus.ErrUnknownAncestor
+	} else {
+		_, err = rawdb.WriteAncientHeaderChain(bc.db, headers)
+	}
 	if err != nil {
 		return 0, err
 	}
