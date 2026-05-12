@@ -71,7 +71,6 @@ import (
 var (
 	goModules = []string{
 		".",
-		"./cmd/keeper",
 	}
 
 	// Files that end up in the geth-alltools*.zip archive (and the NSIS installer
