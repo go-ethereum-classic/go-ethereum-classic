@@ -1,0 +1,2126 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../extension-points/">
+      
+      
+        <link rel="next" href="../ecip-1017-monetary-policy/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Version Comparison - Go Ethereum Classic — Fork Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/etc.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+<script>
+(function() {
+  var m = location.pathname.match(/\/(\d+\.\d+\.\d+)\//);
+  if (!m) return;
+  var tag = "v" + m[1] + "-etc.1";
+  var key = location.pathname + ".__source";
+  var cached = sessionStorage.getItem(key);
+  var data = cached ? JSON.parse(cached) : {stars: 0, forks: 0};
+  data.version = tag;
+  sessionStorage.setItem(key, JSON.stringify(data));
+})();
+</script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#version-comparison-v1174-v11711" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Go Ethereum Classic — Fork Documentation" class="md-header__button md-logo" aria-label="Go Ethereum Classic — Fork Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Go Ethereum Classic — Fork Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Version Comparison
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/diega/go-ethereum-classic" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Go Ethereum Classic — Fork Documentation" class="md-nav__button md-logo" aria-label="Go Ethereum Classic — Fork Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Go Ethereum Classic — Fork Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/diega/go-ethereum-classic" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Understanding the Fork
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Understanding the Fork
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fork-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fork Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upstream-purges/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upstream Purges & Sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code Changes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Code Changes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../code-changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-consensus-and-ethash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consensus & Ethash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-total-difficulty-td/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Total Difficulty (TD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-core-and-evm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core & EVM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-sync-and-downloader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync & Downloader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-eth-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eth Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-eth-service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eth Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-miner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Miner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-mess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MESS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-rpc-and-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RPC & API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-cli-config-and-genesis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI, Config & Genesis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-build-and-meta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build & Meta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fork-only/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fork-only
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../extension-points/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extension Points
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version Comparison
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version Comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#etc-created-files-_powgo-_etcgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ETC-Created Files (_pow.go / _etc.go)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modified-upstream-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modified Upstream Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files-only-in-v1174" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Only in v1.17.4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files-only-in-v11711" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Only in v1.17.11
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ETC Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ETC Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ecip-1017-monetary-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECIP-1017 Monetary Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mess-artificial-finality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MESS Artificial Finality
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etc-forks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Forks & ECIPs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migrating-from-core-geth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrating from core-geth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../test-status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test Status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#etc-created-files-_powgo-_etcgo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ETC-Created Files (_pow.go / _etc.go)
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#modified-upstream-files" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Modified Upstream Files
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files-only-in-v1174" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Only in v1.17.4
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#files-only-in-v11711" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Files Only in v1.17.11
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="version-comparison-v1174-v11711">Version Comparison: v1.17.4 → v1.17.11<a class="headerlink" href="#version-comparison-v1174-v11711" title="Permanent link">&para;</a></h1>
+<p>Cross-version comparison of ETC patches between
+<a href="https://github.com/diega/go-ethereum-classic/tree/etc/v1.17.4-full-node"><code>etc/v1.17.4-full-node</code></a> and
+<a href="https://github.com/diega/go-ethereum-classic/tree/etc/v1.17.11-full-node"><code>etc/v1.17.11-full-node</code></a>.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total files compared</td>
+<td style="text-align: right;">177</td>
+</tr>
+<tr>
+<td>Identical patches</td>
+<td style="text-align: right;">82</td>
+</tr>
+<tr>
+<td>Changed patches</td>
+<td style="text-align: right;">95</td>
+</tr>
+<tr>
+<td>… of which only context or line positions</td>
+<td style="text-align: right;">47</td>
+</tr>
+<tr>
+<td>Only in v1.17.4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Only in v1.17.11</td>
+<td style="text-align: right;">9</td>
+</tr>
+</tbody>
+</table>
+<p><em>What changed</em> tags each change: 🐛 fix · 🔼 upstream · 🔄 restored · ✨ feature · 🧹 cleanup · 🧪 test. The tables list only patches whose changes differ; identical patches and those that differ only in context or line positions are folded at the end.</p>
+<h2 id="etc-created-files-_powgo-_etcgo">ETC-Created Files (<code>_pow.go</code> / <code>_etc.go</code>)<a class="headerlink" href="#etc-created-files-_powgo-_etcgo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Status</th>
+<th style="text-align: right;">v1.17.4</th>
+<th style="text-align: right;">v1.17.11</th>
+<th>What changed</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>consensus/etc/engine.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+633 -0</td>
+<td style="text-align: right;">+643 -0</td>
+<td>🔄 restored: VerifyHeadersWithSeals: pre-purge ethash VerifyHeaders (dde2da0ef~1), which takes the seals to check, for sparse seal checks in snap sync.</td>
+<td><a href="consensus-etc-engine-go/">view</a></td>
+</tr>
+<tr>
+<td><code>consensus/etc/verifyseal_etc_test.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+68 -0</td>
+<td style="text-align: right;">+121 -0</td>
+<td>🧪 test: Tests that only the selected seals are checked.</td>
+<td><a href="consensus-etc-verifyseal_etc_test-go/">view</a></td>
+</tr>
+<tr>
+<td><code>consensus/ethash/consensus_etc_test.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+426 -0</td>
+<td style="text-align: right;">+424 -0</td>
+<td>🔼 upstream: The state mock follows upstream's StateDB interface (Finalise takes the rules).</td>
+<td><a href="consensus-ethash-consensus_etc_test-go/">view</a></td>
+</tr>
+<tr>
+<td><code>consensus/ethash/sealer.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+499 -0</td>
+<td style="text-align: right;">+453 -0</td>
+<td>🧹 cleanup: Drops core-geth's Poisson fake sealing; the file differs from dde2da0ef~1 only in the ECIP-1099 epoch.</td>
+<td><a href="consensus-ethash-sealer-go/">view</a></td>
+</tr>
+<tr>
+<td><code>consensus/ethash/verifyseal.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+108 -0</td>
+<td style="text-align: right;">+108 -0</td>
+<td>🧹 cleanup: The fake seal check no longer lists the Poisson mode.</td>
+<td><a href="consensus-ethash-verifyseal-go/">view</a></td>
+</tr>
+<tr>
+<td><code>core/blockchain_etc_test.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+77 -0</td>
+<td style="text-align: right;">+344 -0</td>
+<td>🧪 test: Rollbacks not undone by receipts, deletion of frozen PoW blocks, receipts without seal checks, TD of every live block.</td>
+<td><a href="core-blockchain_etc_test-go/">view</a></td>
+</tr>
+<tr>
+<td><code>core/headerchain_etc_test.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+214 -0</td>
+<td style="text-align: right;">+299 -0</td>
+<td>🧪 test: Seal selection by frequency, and a pin that ETCEngine keeps implementing the interface.</td>
+<td><a href="core-headerchain_etc_test-go/">view</a></td>
+</tr>
+<tr>
+<td><code>core/headerchain_pow.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+46 -0</td>
+<td style="text-align: right;">+65 -0</td>
+<td>🔄 restored: sealSelectiveVerifier, the optional interface through which HeaderChain reaches VerifyHeadersWithSeals.</td>
+<td><a href="core-headerchain_pow-go/">view</a></td>
+</tr>
+<tr>
+<td><code>core/rawdb/accessors_chain_etc_test.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+46 -0</td>
+<td style="text-align: right;">+112 -0</td>
+<td>🧪 test: ReadAllHashesInRange and the access list write of the PoW ancient writer.</td>
+<td><a href="core-rawdb-accessors_chain_etc_test-go/">view</a></td>
+</tr>
+<tr>
+<td><code>core/rawdb/accessors_chain_pow.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+106 -0</td>
+<td style="text-align: right;">+139 -0</td>
+<td>🔄 restored: ReadAllHashesInRange (81c5b4302~1) for the deletion of frozen blocks; the PoW ancient writer stores block access lists like upstream's.</td>
+<td><a href="core-rawdb-accessors_chain_pow-go/">view</a></td>
+</tr>
+<tr>
+<td><code>core/vm/jump_table_etc.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+46 -0</td>
+<td style="text-align: right;">+56 -0</td>
+<td>🐛 fix: isETCInstructionSet, which sends ETC rule sets to the jump table loop.</td>
+<td><a href="core-vm-jump_table_etc-go/">view</a></td>
+</tr>
+<tr>
+<td><code>core/vm/jump_table_etc_test.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+169 -0</td>
+<td style="text-align: right;">+163 -0</td>
+<td>🧪 test: The Mystique EIP-3529 test checks the SELFDESTRUCT refund by running it instead of reading the table.</td>
+<td><a href="core-vm-jump_table_etc_test-go/">view</a></td>
+</tr>
+<tr>
+<td><code>eth/downloader/downloader_pow.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+971 -0</td>
+<td style="text-align: right;">+1053 -0</td>
+<td>🐛 fix: Sparse seal checks and the uncertain header rollback (dde2da0ef~1); movePivotPoW, the stale pivot mover #33150 removed; powPivot instead of pivotLock (#35749), reset every cycle so a full sync after a snap sync does not move the old pivot; literal pre-purge text restored.</td>
+<td><a href="eth-downloader-downloader_pow-go/">view</a></td>
+</tr>
+<tr>
+<td><code>eth/downloader/fetchers_concurrent_headers_pow.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+100 -0</td>
+<td style="text-align: right;">+121 -0</td>
+<td>🔼 upstream: The header queue implements next, stalled and metrics, added by #35723 and #35678; requeue expires and drops the stalling peer.</td>
+<td><a href="eth-downloader-fetchers_concurrent_headers_pow-go/">view</a></td>
+</tr>
+<tr>
+<td><code>eth/downloader/queue_pow.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+275 -0</td>
+<td style="text-align: right;">+304 -0</td>
+<td>🐛 fix: ExpireHeaders and the expire helper #35680 removed, revived for requeue; the shadowing headerHead field is gone and revokeHook is set under the queue lock.</td>
+<td><a href="eth-downloader-queue_pow-go/">view</a></td>
+</tr>
+<tr>
+<td><code>eth/handler_eth_pow_test.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+175 -0</td>
+<td style="text-align: right;">+176 -0</td>
+<td>🔼 upstream: Upstream's new NewPeer argument and the BlobPool the handler now requires.</td>
+<td><a href="eth-handler_eth_pow_test-go/">view</a></td>
+</tr>
+<tr>
+<td><code>eth/protocols/eth/handshake_etc_test.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+90 -0</td>
+<td style="text-align: right;">+90 -0</td>
+<td>🔼 upstream: Upstream's new NewPeer argument.</td>
+<td><a href="eth-protocols-eth-handshake_etc_test-go/">view</a></td>
+</tr>
+<tr>
+<td><code>miner/worker_pow.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+525 -0</td>
+<td style="text-align: right;">+524 -0</td>
+<td>🔼 upstream: Finalize lost its block access list arguments upstream.</td>
+<td><a href="miner-worker_pow-go/">view</a></td>
+</tr>
+<tr>
+<td><code>params/config_etc.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+341 -0</td>
+<td style="text-align: right;">+339 -0</td>
+<td>🔼 upstream: UBTTime, removed upstream, is gone from the ETC configs.</td>
+<td><a href="params-config_etc-go/">view</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="modified-upstream-files">Modified Upstream Files<a class="headerlink" href="#modified-upstream-files" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Status</th>
+<th style="text-align: right;">v1.17.4 delta</th>
+<th style="text-align: right;">v1.17.11 delta</th>
+<th>What changed</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cmd/devp2p/internal/ethtest/conn.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+18 -17</td>
+<td style="text-align: right;">+18 -19</td>
+<td>🔼 upstream: Upstream added eth/71 and eth/72; the PoW suite still speaks eth/68.</td>
+<td><a href="cmd-devp2p-internal-ethtest-conn-go/">view</a></td>
+</tr>
+<tr>
+<td><code>cmd/devp2p/internal/ethtest/mkchain.sh</code></td>
+<td>📝</td>
+<td style="text-align: right;">+2 -3</td>
+<td style="text-align: right;">+2 -3</td>
+<td>🔼 upstream: Upstream now generates the chain up to Amsterdam; the PoW chain still stops at Cancun.</td>
+<td><a href="cmd-devp2p-internal-ethtest-mkchain-sh/">view</a></td>
+</tr>
+<tr>
+<td><code>cmd/devp2p/internal/ethtest/protocol.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+2 -6</td>
+<td style="text-align: right;">+2 -6</td>
+<td>🔼 upstream: Upstream's eth message count grew with eth/72.</td>
+<td><a href="cmd-devp2p-internal-ethtest-protocol-go/">view</a></td>
+</tr>
+<tr>
+<td><code>cmd/devp2p/internal/ethtest/snap.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+15 -15</td>
+<td style="text-align: right;">+17 -17</td>
+<td>🔼 upstream: Snap test expectations follow the regenerated PoW chain.</td>
+<td><a href="cmd-devp2p-internal-ethtest-snap-go/">view</a></td>
+</tr>
+<tr>
+<td><code>cmd/devp2p/internal/ethtest/suite.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+6 -3</td>
+<td style="text-align: right;">+4 -1</td>
+<td>🔼 upstream: Upstream's new engine client constructor.</td>
+<td><a href="cmd-devp2p-internal-ethtest-suite-go/">view</a></td>
+</tr>
+<tr>
+<td><code>cmd/devp2p/internal/ethtest/suite_test.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+16 -64</td>
+<td style="text-align: right;">+35 -86</td>
+<td>🧪 test: Skips, each with its reason, the 11 cases a PoW eth/68 node cannot pass: eth/69+ messages, EIP-1559 and blob transactions.</td>
+<td><a href="cmd-devp2p-internal-ethtest-suite_test-go/">view</a></td>
+</tr>
+<tr>
+<td><code>cmd/devp2p/internal/ethtest/testdata/forkenv.json</code></td>
+<td>📝</td>
+<td style="text-align: right;">+0 -27</td>
+<td style="text-align: right;">+0 -41</td>
+<td>🔼 upstream: Regenerated PoW fixture.</td>
+<td><a href="cmd-devp2p-internal-ethtest-testdata-forkenv-json/">view</a></td>
+</tr>
+<tr>
+<td><code>cmd/devp2p/internal/ethtest/testdata/genesis.json</code></td>
+<td>📝</td>
+<td style="text-align: right;">+12 -32</td>
+<td style="text-align: right;">+12 -76</td>
+<td>🔼 upstream: Regenerated PoW fixture.</td>
+<td><a href="cmd-devp2p-internal-ethtest-testdata-genesis-json/">view</a></td>
+</tr>
+<tr>
+<td><code>cmd/devp2p/internal/ethtest/testdata/headblock.json</code></td>
+<td>📝</td>
+<td style="text-align: right;">+0 -24</td>
+<td style="text-align: right;">+0 -26</td>
+<td>🔼 upstream: Regenerated PoW fixture.</td>
+<td><a href="cmd-devp2p-internal-ethtest-testdata-headblock-json/">view</a></td>
+</tr>
+<tr>
+<td><code>cmd/devp2p/internal/ethtest/testdata/headfcu.json</code></td>
+<td>📝</td>
+<td style="text-align: right;">+0 -13</td>
+<td style="text-align: right;">+0 -14</td>
+<td>🔼 upstream: Regenerated PoW fixture.</td>
+<td><a href="cmd-devp2p-internal-ethtest-testdata-headfcu-json/">view</a></td>
+</tr>
+<tr>
+<td><code>cmd/devp2p/internal/ethtest/testdata/headstate.json</code></td>
+<td>📝</td>
+<td style="text-align: right;">+1312 -2908</td>
+<td style="text-align: right;">+2102 -2040</td>
+<td>🔼 upstream: Regenerated PoW fixture.</td>
+<td><a href="cmd-devp2p-internal-ethtest-testdata-headstate-json/">view</a></td>
+</tr>
+<tr>
+<td><code>cmd/devp2p/internal/ethtest/testdata/newpayload.json</code></td>
+<td>📝</td>
+<td style="text-align: right;">+0 -19044</td>
+<td style="text-align: right;">+0 -20115</td>
+<td>🔼 upstream: Regenerated PoW fixture.</td>
+<td><a href="cmd-devp2p-internal-ethtest-testdata-newpayload-json/">view</a></td>
+</tr>
+<tr>
+<td><code>cmd/devp2p/internal/ethtest/testdata/txinfo.json</code></td>
+<td>📝</td>
+<td style="text-align: right;">+2 -3282</td>
+<td style="text-align: right;">+2 -3306</td>
+<td>🔼 upstream: Regenerated PoW fixture.</td>
+<td><a href="cmd-devp2p-internal-ethtest-testdata-txinfo-json/">view</a></td>
+</tr>
+<tr>
+<td><code>cmd/geth/main.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+31 -4</td>
+<td style="text-align: right;">+31 -4</td>
+<td>🔼 upstream: The network preset flags are read with ctx.Bool, as upstream now does.</td>
+<td><a href="cmd-geth-main-go/">view</a></td>
+</tr>
+<tr>
+<td><code>cmd/utils/flags.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+41 -4</td>
+<td style="text-align: right;">+40 -3</td>
+<td>🔼 upstream: Holesky is gone from upstream's exclusive network flags.</td>
+<td><a href="cmd-utils-flags-go/">view</a></td>
+</tr>
+<tr>
+<td><code>consensus/ethash/ethash.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+788 -14</td>
+<td style="text-align: right;">+737 -14</td>
+<td>🧹 cleanup: Drops core-geth code getc never reaches: the Poisson fake mode and its constructor, the unused uint32Array2* hash helpers and the CalcEpochLength wrapper. ModeFullFake takes its pre-purge value, 4.</td>
+<td><a href="consensus-ethash-ethash-go/">view</a></td>
+</tr>
+<tr>
+<td><code>core/blockchain.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+88 -8</td>
+<td style="text-align: right;">+146 -9</td>
+<td>🐛 fix: Snap sync on PoW: InsertReceiptChain validates headers without seals; HasHeader checks and pre-90d44e715 updateHead keep rollbacks from being undone; frozen blocks are deleted from the key-value store (90d44e715~1); writeLive carries the TD across the batch.</td>
+<td><a href="core-blockchain-go/">view</a></td>
+</tr>
+<tr>
+<td><code>core/headerchain.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+40 -4</td>
+<td style="text-align: right;">+70 -8</td>
+<td>🔄 restored: ValidateHeaderChain and InsertHeaderChain take the seal check frequency again (dde2da0ef~1); the rand field #29569 dropped is back.</td>
+<td><a href="core-headerchain-go/">view</a></td>
+</tr>
+<tr>
+<td><code>core/rawdb/freezer_test.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+7 -0</td>
+<td style="text-align: right;">+8 -0</td>
+<td>🔼 upstream: The freezer table list in upstream's test includes the fork's TD table.</td>
+<td><a href="core-rawdb-freezer_test-go/">view</a></td>
+</tr>
+<tr>
+<td><code>core/state_transition.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+3 -2</td>
+<td style="text-align: right;">+2 -2</td>
+<td>🔼 upstream: The EIP-1559 gate reads the precomputed rules, as upstream now does for London.</td>
+<td><a href="core-state_transition-go/">view</a></td>
+</tr>
+<tr>
+<td><code>eth/backend.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+53 -12</td>
+<td style="text-align: right;">+44 -3</td>
+<td>🔼 upstream: Same as eth/handler.go: the config literal no longer needs realigning.</td>
+<td><a href="eth-backend-go/">view</a></td>
+</tr>
+<tr>
+<td><code>eth/downloader/downloader.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+19 -1</td>
+<td style="text-align: right;">+17 -0</td>
+<td>🐛 fix: Calls movePivotPoW, so the pivot moves past the skeleton phase; error vars and reorgProtThreshold moved to downloader_pow.go; InsertReceiptChain keeps upstream's signature.</td>
+<td><a href="eth-downloader-downloader-go/">view</a></td>
+</tr>
+<tr>
+<td><code>eth/downloader/fetchers_concurrent.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+28 -4</td>
+<td style="text-align: right;">+34 -2</td>
+<td>🔼 upstream: Pre-purge PoW checks re-placed in the fetcher #35680 reworked; the master peer abort moved to the grace period drop.</td>
+<td><a href="eth-downloader-fetchers_concurrent-go/">view</a></td>
+</tr>
+<tr>
+<td><code>eth/downloader/peer.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+3 -0</td>
+<td style="text-align: right;">+2 -0</td>
+<td>🧹 cleanup: Pre-purge spacing of the Head method.</td>
+<td><a href="eth-downloader-peer-go/">view</a></td>
+</tr>
+<tr>
+<td><code>eth/handler.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+102 -32</td>
+<td style="text-align: right;">+83 -12</td>
+<td>🔼 upstream: Upstream's handlerConfig is aligned with the fork's fields already, so the patch only adds them.</td>
+<td><a href="eth-handler-go/">view</a></td>
+</tr>
+<tr>
+<td><code>eth/peer.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+32 -1</td>
+<td style="text-align: right;">+32 -0</td>
+<td>🧹 cleanup: The PoW fields of ethPeerInfo sit in their own group, so upstream's Version line keeps its alignment.</td>
+<td><a href="eth-peer-go/">view</a></td>
+</tr>
+<tr>
+<td><code>go.mod</code></td>
+<td>📝</td>
+<td style="text-align: right;">+2 -0</td>
+<td style="text-align: right;">+1 -0</td>
+<td>🧹 cleanup: Drops gonum and the direct x/exp requirement, used only by core-geth's Poisson fake mining mode, which getc never enables; mmap-go, for the ethash DAG, is the only dependency the fork adds.</td>
+<td><a href="go-mod/">view</a></td>
+</tr>
+<tr>
+<td><code>internal/ethapi/api.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+9 -6</td>
+<td style="text-align: right;">+9 -6</td>
+<td>🔼 upstream: Upstream restructured GetHeaderByNumber with an early return; the fork's TD-aware marshaller follows it.</td>
+<td><a href="internal-ethapi-api-go/">view</a></td>
+</tr>
+<tr>
+<td><code>version/version.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+4 -4</td>
+<td style="text-align: right;">+4 -4</td>
+<td>🔼 upstream: Base version 1.17.11.</td>
+<td><a href="version-version-go/">view</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="files-only-in-v1174">Files Only in v1.17.4<a class="headerlink" href="#files-only-in-v1174" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Type</th>
+<th style="text-align: right;">Delta</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eth/downloader/fetchers.go</code></td>
+<td>MOD</td>
+<td style="text-align: right;">+3 -0</td>
+<td>🐛 fix: Back to upstream's: listening on the PoW cancel channel there broke debug_sync and --synctarget after a PoW sync.</td>
+</tr>
+<tr>
+<td><code>eth/downloader/metrics.go</code></td>
+<td>MOD</td>
+<td style="text-align: right;">+1 -0</td>
+<td>🧹 cleanup: Back to upstream's: headerDropMeter moved to downloader_pow.go.</td>
+</tr>
+<tr>
+<td><code>internal/ethapi/testdata/eth_getHeaderByNumber-tag-pending.json</code></td>
+<td>MOD</td>
+<td style="text-align: right;">+1 -0</td>
+<td>🔼 upstream: No longer patched: upstream now returns null for the pending header, so there is no TD field to add.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="files-only-in-v11711">Files Only in v1.17.11<a class="headerlink" href="#files-only-in-v11711" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Type</th>
+<th style="text-align: right;">Delta</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cmd/devp2p/internal/ethtest/chain_test.go</code></td>
+<td>MOD</td>
+<td style="text-align: right;">+0 -18</td>
+<td>🧪 test: Drops upstream's new Amsterdam window check, which the PoW fixture cannot meet.</td>
+</tr>
+<tr>
+<td><code>cmd/utils/cmd.go</code></td>
+<td>MOD</td>
+<td style="text-align: right;">+8 -0</td>
+<td>🐛 fix: History import on PoW inserts each header before its body, byte-for-byte from core-geth, as InsertReceiptChain requires.</td>
+</tr>
+<tr>
+<td><code>cmd/utils/history_etc_test.go</code></td>
+<td>NEW</td>
+<td style="text-align: right;">+94 -0</td>
+<td>🧪 test: History import on a PoW chain, which upstream's test, on a merged chain, never runs.</td>
+</tr>
+<tr>
+<td><code>core/blockchain_test.go</code></td>
+<td>MOD</td>
+<td style="text-align: right;">+11 -11</td>
+<td>🔄 restored: InsertHeaderChain calls pass the seal check frequency, as before dde2da0ef.</td>
+</tr>
+<tr>
+<td><code>core/rawdb/accessors_chain_test.go</code></td>
+<td>MOD</td>
+<td style="text-align: right;">+4 -1</td>
+<td>🔼 upstream: Upstream's new BAL ancient test also appends the fork's TD table.</td>
+</tr>
+<tr>
+<td><code>core/vm/interpreter.go</code></td>
+<td>MOD</td>
+<td style="text-align: right;">+1 -1</td>
+<td>🐛 fix: ETC rule sets (Mystique, Spiral) run on the jump table loop: upstream's generated interpreter gates PUSH0 on the Ethereum forks and would have rejected it on ETC after Spiral.</td>
+</tr>
+<tr>
+<td><code>core/vm/interpreter_etc_test.go</code></td>
+<td>NEW</td>
+<td style="text-align: right;">+150 -0</td>
+<td>🧪 test: Regression test: PUSH0 runs under Spiral.</td>
+</tr>
+<tr>
+<td><code>eth/downloader/downloader_etc_test.go</code></td>
+<td>NEW</td>
+<td style="text-align: right;">+578 -0</td>
+<td>🧪 test: LegacySync on upstream's tester over generated PoW chains: pre-purge canonical, forked, invalid header rollback and starvation tests (dde2da0ef~1), plus the pivot mover, stalling peers and a full sync after a snap sync.</td>
+</tr>
+<tr>
+<td><code>eth/ethconfig/gen_config.go</code></td>
+<td>MOD</td>
+<td style="text-align: right;">+19 -0</td>
+<td>🐛 fix: Regenerated: dumpconfig now lists MESSForceEnable, MESSForceDisable and [Eth.Ethash].</td>
+</tr>
+</tbody>
+</table>
+<details>
+<summary>47 patches differ only in context or line positions</summary>
+<ul>
+<li><code>README.md</code></li>
+<li><code>build/ci.go</code></li>
+<li><code>cmd/geth/config.go</code></li>
+<li><code>consensus/ethash/consensus.go</code></li>
+<li><code>core/chain_makers.go</code></li>
+<li><code>core/genesis.go</code></li>
+<li><code>core/rawdb/accessors_chain.go</code></li>
+<li><code>core/rawdb/chain_freezer.go</code></li>
+<li><code>core/state/statedb.go</code></li>
+<li><code>core/txpool/legacypool/legacypool.go</code></li>
+<li><code>core/txpool/validation.go</code></li>
+<li><code>core/vm/eips.go</code></li>
+<li><code>core/vm/evm.go</code></li>
+<li><code>core/vm/jump_table_export.go</code></li>
+<li><code>eth/downloader/downloader_test.go</code></li>
+<li><code>eth/downloader/queue.go</code></li>
+<li><code>eth/ethconfig/config.go</code></li>
+<li><code>eth/handler_eth.go</code></li>
+<li><code>eth/protocols/eth/handler.go</code></li>
+<li><code>eth/protocols/eth/peer.go</code></li>
+<li><code>go.sum</code></li>
+<li><code>internal/ethapi/api_test.go</code></li>
+<li><code>internal/ethapi/backend.go</code></li>
+<li><code>internal/ethapi/simulate.go</code></li>
+<li><code>internal/ethapi/testdata/eth_getBlockByHash-hash-1.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getBlockByHash-hash-genesis.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getBlockByHash-hash-latest-1-fullTx.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getBlockByHash-hash-latest.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getBlockByNumber-number-0.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getBlockByNumber-number-1.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getBlockByNumber-number-latest-1.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getBlockByNumber-tag-latest.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getBlockByNumber-tag-pending-fullTx.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getBlockByNumber-tag-pending.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getHeaderByHash-hash-0.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getHeaderByHash-hash-1.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getHeaderByHash-hash-latest-1.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getHeaderByHash-hash-latest.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getHeaderByNumber-number-0.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getHeaderByNumber-number-1.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getHeaderByNumber-number-latest-1.json</code></li>
+<li><code>internal/ethapi/testdata/eth_getHeaderByNumber-tag-latest.json</code></li>
+<li><code>internal/ethapi/transaction_args.go</code></li>
+<li><code>internal/ethapi/transaction_args_test.go</code></li>
+<li><code>miner/worker.go</code></li>
+<li><code>node/config.go</code></li>
+<li><code>params/config.go</code></li>
+</ul>
+</details>
+
+<details>
+<summary>82 identical patches</summary>
+<ul>
+<li><code>.gitignore</code></li>
+<li><code>cmd/devp2p/internal/ethtest/chain.go</code></li>
+<li><code>cmd/devp2p/internal/ethtest/testdata/chain.rlp</code></li>
+<li><code>cmd/geth/consolecmd.go</code></li>
+<li><code>cmd/geth/consolecmd_test.go</code></li>
+<li><code>cmd/geth/main_pow.go</code></li>
+<li><code>cmd/geth/misccmd_pow.go</code></li>
+<li><code>cmd/utils/flags_etc.go</code></li>
+<li><code>consensus/etc/difficulty_bomb_etc_test.go</code></li>
+<li><code>consensus/etc/difficulty_parity_etc_test.go</code></li>
+<li><code>consensus/etc/engine_etc_test.go</code></li>
+<li><code>consensus/ethash/algorithm.go</code></li>
+<li><code>consensus/ethash/algorithm_etc_test.go</code></li>
+<li><code>consensus/ethash/api.go</code></li>
+<li><code>consensus/ethash/ethash_etc_test.go</code></li>
+<li><code>consensus/ethash/mmap_help_linux.go</code></li>
+<li><code>consensus/ethash/mmap_help_other.go</code></li>
+<li><code>consensus/ethash/sealer_etc_test.go</code></li>
+<li><code>consensus/misc/eip1559/eip1559.go</code></li>
+<li><code>core/blockchain_mess.go</code></li>
+<li><code>core/blockchain_mess_test.go</code></li>
+<li><code>core/blockchain_pow.go</code></li>
+<li><code>core/coregeth_migration.go</code></li>
+<li><code>core/events_pow.go</code></li>
+<li><code>core/evm.go</code></li>
+<li><code>core/forkchoice_pow.go</code></li>
+<li><code>core/forkchoice_preserve_pow_test.go</code></li>
+<li><code>core/forkid/forkid_etc_test.go</code></li>
+<li><code>core/genesis_etc.go</code></li>
+<li><code>core/genesis_etc_test.go</code></li>
+<li><code>core/genesis_hash_etc_test.go</code></li>
+<li><code>core/headerchain_test.go</code></li>
+<li><code>core/rawdb/accessors_pow.go</code></li>
+<li><code>core/rawdb/ancient_scheme.go</code></li>
+<li><code>core/txpool/validation_etc_test.go</code></li>
+<li><code>core/types/transaction_signing.go</code></li>
+<li><code>core/vm/common.go</code></li>
+<li><code>eth/api_backend_pow.go</code></li>
+<li><code>eth/api_miner_pow.go</code></li>
+<li><code>eth/api_pow.go</code></li>
+<li><code>eth/backend_mining_pow.go</code></li>
+<li><code>eth/backend_mining_pow_etc_test.go</code></li>
+<li><code>eth/ethconfig/config_etc_test.go</code></li>
+<li><code>eth/ethconfig/config_pow.go</code></li>
+<li><code>eth/fetcher/block_fetcher_pow.go</code></li>
+<li><code>eth/fetcher/block_fetcher_pow_test.go</code></li>
+<li><code>eth/gasprice/feehistory.go</code></li>
+<li><code>eth/handler_mining_pow.go</code></li>
+<li><code>eth/handler_pow.go</code></li>
+<li><code>eth/peerset.go</code></li>
+<li><code>eth/peerset_pow.go</code></li>
+<li><code>eth/protocols/eth/handler_pow_test.go</code></li>
+<li><code>eth/protocols/eth/handlers_pow.go</code></li>
+<li><code>eth/protocols/eth/handshake.go</code></li>
+<li><code>eth/protocols/eth/handshake_pow.go</code></li>
+<li><code>eth/protocols/eth/peer_pow.go</code></li>
+<li><code>eth/protocols/eth/protocol_etc_test.go</code></li>
+<li><code>eth/protocols/eth/protocol_pow.go</code></li>
+<li><code>eth/protocols/eth/protocol_pow_test.go</code></li>
+<li><code>eth/protocols/eth/receipt_pow.go</code></li>
+<li><code>eth/protocols/eth/receipt_pow_test.go</code></li>
+<li><code>eth/sync_mess.go</code></li>
+<li><code>eth/sync_pow.go</code></li>
+<li><code>eth/tracers/internal/tracetest/testdata/prestate_tracer_with_diff_mode/create_failed.json</code></li>
+<li><code>ethstats/ethstats.go</code></li>
+<li><code>ethstats/ethstats_etc_test.go</code></li>
+<li><code>graphql/graphql.go</code></li>
+<li><code>internal/ethapi/api_pow.go</code></li>
+<li><code>metrics/meter_forced.go</code></li>
+<li><code>metrics/meter_forced_etc_test.go</code></li>
+<li><code>miner/miner.go</code></li>
+<li><code>miner/miner_pow.go</code></li>
+<li><code>miner/miner_pow_etc_test.go</code></li>
+<li><code>miner/stress/ethash/main.go</code></li>
+<li><code>miner/uncles_pow.go</code></li>
+<li><code>miner/unconfirmed_pow.go</code></li>
+<li><code>miner/worker_pow_test.go</code></li>
+<li><code>params/bootnodes_etc.go</code></li>
+<li><code>params/bootnodes_etc_test.go</code></li>
+<li><code>params/config_compat_etc_test.go</code></li>
+<li><code>params/config_etc_test.go</code></li>
+<li><code>params/protocol_params_etc.go</code></li>
+</ul>
+</details>
+
+<p><a href="../">← Home</a></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/version-tag.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,2543 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../fork-only/">
+      
+      
+        <link rel="next" href="../version-comparison/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Extension Points - Go Ethereum Classic — Fork Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/etc.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+<script>
+(function() {
+  var m = location.pathname.match(/\/(\d+\.\d+\.\d+)\//);
+  if (!m) return;
+  var tag = "v" + m[1] + "-etc.1";
+  var key = location.pathname + ".__source";
+  var cached = sessionStorage.getItem(key);
+  var data = cached ? JSON.parse(cached) : {stars: 0, forks: 0};
+  data.version = tag;
+  sessionStorage.setItem(key, JSON.stringify(data));
+})();
+</script>
+
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#extension-points" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Go Ethereum Classic — Fork Documentation" class="md-header__button md-logo" aria-label="Go Ethereum Classic — Fork Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Go Ethereum Classic — Fork Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Extension Points
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="custom"  aria-label="Dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/diega/go-ethereum-classic" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Go Ethereum Classic — Fork Documentation" class="md-nav__button md-logo" aria-label="Go Ethereum Classic — Fork Documentation" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Go Ethereum Classic — Fork Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/diega/go-ethereum-classic" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Understanding the Fork
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Understanding the Fork
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fork-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fork Architecture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../upstream-purges/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Upstream Purges & Sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Code Changes
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Code Changes
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../code-changes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-consensus-and-ethash/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Consensus & Ethash
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-total-difficulty-td/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Total Difficulty (TD)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-core-and-evm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core & EVM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-sync-and-downloader/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sync & Downloader
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-eth-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    eth Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-eth-service/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Eth Service
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-miner/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Miner
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-mess/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MESS
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-rpc-and-api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RPC & API
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-cli-config-and-genesis/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI, Config & Genesis
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subsystem-build-and-meta/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build & Meta
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coverage/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Coverage
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fork-only/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fork-only
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extension Points
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Extension Points
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#struct-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struct Fields
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conditional-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditional Blocks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#function-calls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Function Calls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#eip-1559-decoupling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EIP-1559 Decoupling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constants-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constants &amp; Variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#added-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added Functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interface-additions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interface Additions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#import-additions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import Additions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#config-plumbing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Config Plumbing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../version-comparison/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Version Comparison
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ETC Features
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ETC Features
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ecip-1017-monetary-policy/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ECIP-1017 Monetary Policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mess-artificial-finality/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MESS Artificial Finality
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../etc-forks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Network Forks & ECIPs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../migrating-from-core-geth/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Migrating from core-geth
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+          
+        
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quality
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Quality
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../test-status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Test Status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#struct-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Struct Fields
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#conditional-blocks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Conditional Blocks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#function-calls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Function Calls
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#eip-1559-decoupling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        EIP-1559 Decoupling
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#constants-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Constants &amp; Variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#added-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Added Functions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#interface-additions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interface Additions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#import-additions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Import Additions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#config-plumbing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Config Plumbing
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="extension-points">Extension Points<a class="headerlink" href="#extension-points" title="Permanent link">&para;</a></h1>
+<p>Modifications to upstream go-ethereum files that wire in ETC/PoW code.
+Each point is a hook, field, conditional, call, or function added to a file
+that originally existed in upstream.</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total extension points</td>
+<td style="text-align: right;">101</td>
+</tr>
+<tr>
+<td>Files touched</td>
+<td style="text-align: right;">34</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Points by kind</strong></p>
+<table>
+<thead>
+<tr>
+<th>Kind</th>
+<th style="text-align: right;">Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>field</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>conditional</td>
+<td style="text-align: right;">33</td>
+</tr>
+<tr>
+<td>call</td>
+<td style="text-align: right;">24</td>
+</tr>
+<tr>
+<td>function</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>const</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>import</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="struct-fields">Struct Fields<a class="headerlink" href="#struct-fields" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>File</th>
+<th>Name</th>
+<th>Lines</th>
+<th>Description</th>
+<th>Wires To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/params/config.go#L356-L366"><code>params/config.go</code></a></td>
+<td>ChainConfig ETC fields</td>
+<td>356-366</td>
+<td>ECIP fork blocks (1017/1041/1099/Spiral), era rounds, DieHard bomb pause, MESS (ECBP-1100) activation/deactivation</td>
+<td>params/config_etc.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/params/config.go#L1326"><code>params/config.go</code></a></td>
+<td>Rules.IsEIP160</td>
+<td>1326</td>
+<td>EIP-160 activation flag in Rules struct — ETC activates EIP-160 independently of EIP-158</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/params/config.go#L1334"><code>params/config.go</code></a></td>
+<td>Rules.IsSpiral</td>
+<td>1334</td>
+<td>Spiral hard fork activation flag in Rules struct — ETC equivalent of Shanghai</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/handler.go#L172"><code>eth/handler.go</code></a></td>
+<td>handler.isPow</td>
+<td>172</td>
+<td>Flag for perpetual PoW chains — gates TD-based sync, block fetcher, chain syncer</td>
+<td>eth/handler_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/handler.go#L169"><code>eth/handler.go</code></a></td>
+<td>handler.forkFilter</td>
+<td>169</td>
+<td>Fork ID filter for ETC chain identity — rejects incompatible peers</td>
+<td>core/forkid</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/handler.go#L174-L175"><code>eth/handler.go</code></a></td>
+<td>handler.messForceEnable/Disable</td>
+<td>174-175</td>
+<td>MESS emergency override flags propagated from ethconfig</td>
+<td>eth/sync_mess.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/handler.go#L187"><code>eth/handler.go</code></a></td>
+<td>handler.blockFetcher</td>
+<td>187</td>
+<td>Block fetcher instance for PoW chains (nil on PoS)</td>
+<td>eth/handler_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/handler.go#L190"><code>eth/handler.go</code></a></td>
+<td>handler.chainSync</td>
+<td>190</td>
+<td>PoW chain syncer managing TD-based sync loop (nil on PoS)</td>
+<td>eth/sync_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/handler.go#L195"><code>eth/handler.go</code></a></td>
+<td>handler.minedBlockSub</td>
+<td>195</td>
+<td>PoW mined block subscription — subscribed in Start(), unsubscribed in Stop()</td>
+<td>eth/handler_mining_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/peer.go#L32"><code>eth/peer.go</code></a></td>
+<td>ethPeerInfo.Difficulty</td>
+<td>32</td>
+<td>Total difficulty field in peer info — exposed in admin_peers for PoW diagnostics</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/downloader/queue.go#L213"><code>eth/downloader/queue.go</code></a></td>
+<td>queue.revokeHook</td>
+<td>213</td>
+<td>Callback for header request revocation on peer drop</td>
+<td>eth/downloader/queue_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/downloader/downloader.go#L164"><code>eth/downloader/downloader.go</code></a></td>
+<td>Downloader.cancelPeer</td>
+<td>164</td>
+<td>Tracks the master peer for cancellation on stalling — used by concurrent fetchers</td>
+<td>eth/downloader/downloader_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/downloader/downloader.go#L158"><code>eth/downloader/downloader.go</code></a></td>
+<td>Downloader.powPivot</td>
+<td>158</td>
+<td>Pivot header as published by the PoW header fetcher (atomic). Stands in for pivotLock, removed upstream by #35749</td>
+<td>eth/downloader/downloader_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/blockchain.go#L379"><code>core/blockchain.go</code></a></td>
+<td>BlockChain.forker</td>
+<td>379</td>
+<td>ETC PoW fork choice engine (nil for non-PoW) — replaces upstream hc.td comparison</td>
+<td>core/forkchoice_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/headerchain.go#L71"><code>core/headerchain.go</code></a></td>
+<td>HeaderChain.tdCache</td>
+<td>71</td>
+<td>LRU cache for total difficulty values, keyed by block hash</td>
+<td>core/headerchain_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">16</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/headerchain.go#L76"><code>core/headerchain.go</code></a></td>
+<td>HeaderChain.rand</td>
+<td>76</td>
+<td>Random source for the headers whose seal ValidateHeaderChain checks — restored from the #29569 removal</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">17</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/protocols/eth/peer.go#L91"><code>eth/protocols/eth/peer.go</code></a></td>
+<td>Peer.powExt</td>
+<td>91</td>
+<td>PoW-specific peer state (TD, head info) — nil for PoS peers</td>
+<td>eth/protocols/eth/peer_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">18</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/ethconfig/config.go#L224-L225"><code>eth/ethconfig/config.go</code></a></td>
+<td>Config.MESSForceEnable/Disable</td>
+<td>224-225</td>
+<td>Emergency MESS overrides — force enable or force disable regardless of chain config</td>
+<td>eth/sync_mess.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">19</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/ethconfig/config.go#L228"><code>eth/ethconfig/config.go</code></a></td>
+<td>Config.Ethash</td>
+<td>228</td>
+<td>Ethash configuration for ETC PoW mining</td>
+<td>consensus/ethash</td>
+</tr>
+<tr>
+<td style="text-align: right;">20</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/ethstats/ethstats.go#L818-L819"><code>ethstats/ethstats.go</code></a></td>
+<td>nodeStats.Mining/Hashrate</td>
+<td>818-819</td>
+<td>Mining flag and hashrate in the periodic node stats report — restored from the #28623 removal</td>
+<td>miner/miner_pow.go</td>
+</tr>
+</tbody>
+</table>
+<h2 id="conditional-blocks">Conditional Blocks<a class="headerlink" href="#conditional-blocks" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>File</th>
+<th>Name</th>
+<th>Lines</th>
+<th>Description</th>
+<th>Wires To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">21</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/genesis.go#L460"><code>core/genesis.go</code></a></td>
+<td>chainConfigOrDefault Classic guard</td>
+<td>460</td>
+<td>Prefers a stored Classic/Mordor config over the ETH/ETC shared genesis hash, so a Classic datadir opened without an explicit genesis isn't misresolved to Ethereum mainnet</td>
+<td>params/config_etc.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">22</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/handler.go#L351-L369"><code>eth/handler.go</code></a></td>
+<td>isPow dispatch in runEthPeer</td>
+<td>351-369</td>
+<td>Routes to Handshake68PoW (with TD) for PoW peers, standard Handshake for PoS</td>
+<td>eth/protocols/eth/handshake_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">23</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/handler.go#L418-L420"><code>eth/handler.go</code></a></td>
+<td>isPow notify chainSync</td>
+<td>418-420</td>
+<td>Notifies PoW chain syncer about new peer for TD-based sync</td>
+<td>eth/sync_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">24</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/handler.go#L558-L560"><code>eth/handler.go</code></a></td>
+<td>isPow in Start (txFetcher guard)</td>
+<td>558-560</td>
+<td>Skips txFetcher.Start() for PoW — lifecycle managed by chainSyncer.loop()</td>
+<td>eth/sync_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">25</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/handler.go#L567-L580"><code>eth/handler.go</code></a></td>
+<td>isPow in Start (PoW syncer)</td>
+<td>567-580</td>
+<td>Starts chainSyncer, block fetcher, and MESS safety loop for PoW chains</td>
+<td>eth/handler_pow.go, eth/sync_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">26</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/handler.go#L597-L603"><code>eth/handler.go</code></a></td>
+<td>isPow in Stop</td>
+<td>597-603</td>
+<td>Skips manual fetcher/downloader stop for PoW — defers handle teardown</td>
+<td>eth/sync_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">27</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/handler_eth.go#L65-L67"><code>eth/handler_eth.go</code></a></td>
+<td>NewBlockHashesPacket PoW dispatch</td>
+<td>65-67</td>
+<td>Dispatches NewBlockHashes to block fetcher for PoW announcement-based propagation</td>
+<td>eth/handler_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">28</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/handler_eth.go#L69-L70"><code>eth/handler_eth.go</code></a></td>
+<td>NewBlockPacket PoW dispatch</td>
+<td>69-70</td>
+<td>Dispatches NewBlock to block fetcher for PoW block propagation</td>
+<td>eth/handler_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">29</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/peer.go#L54-L56"><code>eth/peer.go</code></a></td>
+<td>PoW block in ethPeer.info()</td>
+<td>54-56</td>
+<td>Adds difficulty and head hash to peer info when TD is available</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">30</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/evm.go#L59-L61"><code>core/evm.go</code></a></td>
+<td>London-without-EIP1559 baseFee=0</td>
+<td>59-61</td>
+<td>Sets baseFee to 0 when London is active but EIP-1559 is not — ETC decouples these</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">31</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/vm/evm.go#L170-L171"><code>core/vm/evm.go</code></a></td>
+<td>IsSpiral instruction set</td>
+<td>170-171</td>
+<td>Selects Spiral instruction set — ETC equivalent of Shanghai EVM rules</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">32</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/vm/evm.go#L192"><code>core/vm/evm.go</code></a></td>
+<td>IsEIP160 activation</td>
+<td>192,194-195</td>
+<td>Deep-copies jump table and enables EIP-160 (increased gas for EXP) independently</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">33</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/consensus/misc/eip1559/eip1559.go#L66"><code>consensus/misc/eip1559/eip1559.go</code></a></td>
+<td>IsEIP1559 guard</td>
+<td>66</td>
+<td>Guards EIP-1559 base fee verification — skips when chain has London without 1559</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">34</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/blockchain.go#L1808-L1816"><code>core/blockchain.go</code></a></td>
+<td>forker in writeKnownBlock</td>
+<td>1808-1816</td>
+<td>Uses ForkChoice.ReorgNeeded() to decide reorg for known blocks</td>
+<td>core/forkchoice_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">35</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/blockchain.go#L1966-L1974"><code>core/blockchain.go</code></a></td>
+<td>forker in writeBlockAndSetHead</td>
+<td>1966-1974</td>
+<td>Uses ForkChoice.ReorgNeeded() to decide reorg for new blocks</td>
+<td>core/forkchoice_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">36</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/blockchain.go#L461-L462"><code>core/blockchain.go</code></a></td>
+<td>IsPow in NewBlockChain</td>
+<td>461-462</td>
+<td>Initializes ForkChoice with MESS for PoW chains</td>
+<td>core/forkchoice_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">37</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/downloader/queue.go#L795-L797"><code>eth/downloader/queue.go</code></a></td>
+<td>revokeHook in Revoke</td>
+<td>795-797</td>
+<td>Calls revokeHook callback (if set) to also revoke in-flight header requests</td>
+<td>eth/downloader/queue_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">38</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/downloader/fetchers_concurrent.go#L186"><code>eth/downloader/fetchers_concurrent.go</code></a></td>
+<td>errNoPeers check</td>
+<td>186</td>
+<td>Pre-purge short circuit: a PoW sync that lost all its peers returns errNoPeers (not in beaconMode)</td>
+<td>eth/downloader/downloader_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">39</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/downloader/fetchers_concurrent.go#L232-L240"><code>eth/downloader/fetchers_concurrent.go</code></a></td>
+<td>master peer cancel</td>
+<td>232-240</td>
+<td>Cancels the sync when the peer dropped for stalling past the grace period is the master. Pre-purge lines, moved from the timeout branch upstream removed in #35680</td>
+<td>eth/downloader/downloader_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">40</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/downloader/fetchers_concurrent.go#L310-L314"><code>eth/downloader/fetchers_concurrent.go</code></a></td>
+<td>errPeersUnavailable check</td>
+<td>310-314</td>
+<td>Pre-purge abort when every peer was tried and none could take a task. beaconMode, a parameter upstream removed, is derived from cancelPeer, which only a PoW cycle sets</td>
+<td>eth/downloader/downloader_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">41</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/downloader/downloader.go#L1116-L1120"><code>eth/downloader/downloader.go</code></a></td>
+<td>movePivotIfStale PoW hook</td>
+<td>1116-1120</td>
+<td>Adopts powPivot as pivotHeader and skips the skeleton-based mover</td>
+<td>eth/downloader/downloader_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">42</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/downloader/downloader.go#L1071"><code>eth/downloader/downloader.go</code></a></td>
+<td>processSnapSyncContent → movePivotPoW</td>
+<td>1071</td>
+<td>Moves the pivot of a PoW snap sync once the downloaded blocks went two sets past it, past the header fetcher's skeleton phase</td>
+<td>eth/downloader/downloader_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">43</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/blockchain.go#L1714-L1720"><code>core/blockchain.go</code></a></td>
+<td>WriteTd in writeLive</td>
+<td>1714-1720</td>
+<td>Writes each live block's TD, carrying it across the batch since the parent TD of all but the first block is still unwritten</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">44</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/backend.go#L387-L393"><code>eth/backend.go</code></a></td>
+<td>Conditional NewPoW miner creation</td>
+<td>387-393</td>
+<td>Creates miner with PoW support (miner.NewPoW) for IsPow chains, standard miner.New for PoS</td>
+<td>miner/miner_pow.go</td>
+</tr>
+</tbody>
+</table>
+<h2 id="function-calls">Function Calls<a class="headerlink" href="#function-calls" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>File</th>
+<th>Name</th>
+<th>Lines</th>
+<th>Description</th>
+<th>Wires To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">45</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/headerchain.go#L353"><code>core/headerchain.go</code></a></td>
+<td>ValidateHeaderChain → hc.verifyHeaders</td>
+<td>353</td>
+<td>Starts header verification with the selected seals; engines implementing VerifyHeadersWithSeals (ETCEngine) skip the unselected ones</td>
+<td>core/headerchain_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">46</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/blockchain.go#L1552"><code>core/blockchain.go</code></a></td>
+<td>InsertReceiptChain → ValidateHeaderChain(headers, 0)</td>
+<td>1552</td>
+<td>Validates receipt-chain headers without their seals: snap sync checked them sparsely when inserting the headers</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">47</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/params/config.go#L1057"><code>params/config.go</code></a></td>
+<td>checkCompatible → checkCompatibleETC</td>
+<td>1057</td>
+<td>Guards the ETC fork blocks (ECIP-1017/1041/1099, Spiral) against incompatible changes; upstream's enumerated checkCompatible omits them although they enter the fork ID</td>
+<td>params/config_etc.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">48</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/params/config.go#L832"><code>params/config.go</code></a></td>
+<td>CheckConfigForkOrder → checkConfigForkOrderETC</td>
+<td>832</td>
+<td>Validates ETC fork ordering (Gotham/DieHard/Etchash/Spiral interleaved with the shared forks)</td>
+<td>params/config_etc.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">49</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/rawdb/accessors_chain.go#L833"><code>core/rawdb/accessors_chain.go</code></a></td>
+<td>DeleteTd in DeleteBlock</td>
+<td>833</td>
+<td>Deletes TD when deleting a block (PoS doesn't have TD)</td>
+<td>core/rawdb/accessors_chain_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">50</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/rawdb/accessors_chain.go#L843"><code>core/rawdb/accessors_chain.go</code></a></td>
+<td>DeleteTd in DeleteBlockWithoutNumber</td>
+<td>843</td>
+<td>Deletes TD in the variant without number lookup</td>
+<td>core/rawdb/accessors_chain_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">51</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/blockchain.go#L1321"><code>core/blockchain.go</code></a></td>
+<td>WriteTd in SetHead reset</td>
+<td>1321</td>
+<td>Writes genesis TD during chain head reset</td>
+<td>core/rawdb/accessors_chain_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">52</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/blockchain.go#L1744-L1747"><code>core/blockchain.go</code></a></td>
+<td>WriteTd for sidechain block</td>
+<td>1744-1747</td>
+<td>Calculates and writes TD for sidechain (non-canonical) blocks</td>
+<td>core/rawdb/accessors_chain_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">53</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/blockchain.go#L1795-L1798"><code>core/blockchain.go</code></a></td>
+<td>WriteTd for canonical block</td>
+<td>1795-1798</td>
+<td>Calculates and writes TD for blocks inserted into the canonical chain</td>
+<td>core/rawdb/accessors_chain_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">54</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/headerchain.go#L239-L253"><code>core/headerchain.go</code></a></td>
+<td>TD write in WriteHeaders</td>
+<td>239-253</td>
+<td>Accumulates TD for every header and writes rawdb.WriteTd/cache for newly inserted headers during header-chain insertion</td>
+<td>core/rawdb/accessors_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">55</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/rawdb/chain_freezer.go#L358-L365"><code>core/rawdb/chain_freezer.go</code></a></td>
+<td>AppendRaw TD in freezeRange</td>
+<td>358-365</td>
+<td>Appends TD to ancient freezer store during block freezing</td>
+<td>core/rawdb/ancient_scheme.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">56</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/genesis.go#L594"><code>core/genesis.go</code></a></td>
+<td>WriteTd in Commit</td>
+<td>594</td>
+<td>Writes genesis block total difficulty during chain database commit</td>
+<td>core/rawdb/accessors_chain_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">57</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/ethstats/ethstats.go#L701"><code>ethstats/ethstats.go</code></a></td>
+<td>GetTd in assembleBlockStats</td>
+<td>701,712</td>
+<td>Fetches total difficulty for block stats reporting to ethstats server</td>
+<td>eth/api_backend_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">58</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/ethstats/ethstats.go#L837-L839"><code>ethstats/ethstats.go</code></a></td>
+<td>Miner Mining/Hashrate in reportStats</td>
+<td>837-839</td>
+<td>Queries the PoW miner for mining state and hashrate when the backend satisfies miningNodeBackend — verbatim restore of the pre-#28623 hunks</td>
+<td>eth/api_backend_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">59</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/internal/ethapi/api.go#L510"><code>internal/ethapi/api.go</code></a></td>
+<td>rpcMarshalHeader in GetHeaderByNumber</td>
+<td>510</td>
+<td>Calls rpcMarshalHeader to inject totalDifficulty in header response</td>
+<td>internal/ethapi/api_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">60</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/internal/ethapi/api.go#L517"><code>internal/ethapi/api.go</code></a></td>
+<td>rpcMarshalHeader in GetHeaderByHash</td>
+<td>517</td>
+<td>Calls rpcMarshalHeader to inject totalDifficulty in header response</td>
+<td>internal/ethapi/api_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">61</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/internal/ethapi/api.go#L532"><code>internal/ethapi/api.go</code></a></td>
+<td>rpcMarshalBlock in GetBlockByNumber</td>
+<td>532</td>
+<td>Calls rpcMarshalBlock to inject totalDifficulty in block response</td>
+<td>internal/ethapi/api_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">62</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/internal/ethapi/api.go#L552"><code>internal/ethapi/api.go</code></a></td>
+<td>rpcMarshalBlock in GetBlockByHash</td>
+<td>552</td>
+<td>Calls rpcMarshalBlock to inject totalDifficulty in block response</td>
+<td>internal/ethapi/api_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">63</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/internal/ethapi/api.go#L567"><code>internal/ethapi/api.go</code></a></td>
+<td>rpcMarshalBlock in GetUncleByBlockNumberAndIndex</td>
+<td>567</td>
+<td>Calls rpcMarshalBlock to inject totalDifficulty in uncle response</td>
+<td>internal/ethapi/api_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">64</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/internal/ethapi/api.go#L582"><code>internal/ethapi/api.go</code></a></td>
+<td>rpcMarshalBlock in GetUncleByBlockHashAndIndex</td>
+<td>582</td>
+<td>Calls rpcMarshalBlock to inject totalDifficulty in uncle response</td>
+<td>internal/ethapi/api_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">65</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/backend.go#L202"><code>eth/backend.go</code></a></td>
+<td>ResolvePath for ethash CacheDir</td>
+<td>202</td>
+<td>Resolves ethash cache directory relative to datadir — pre-purge3 did this in CreateConsensusEngine, we do it before CreateConsensusEngineWithConfig. Without this, CacheDir 'etchash' is created relative to CWD (e.g. / under systemd), causing permission errors and OOM from in-memory cache regeneration.</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">66</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/backend.go#L390"><code>eth/backend.go</code></a></td>
+<td>minerUpdate goroutine</td>
+<td>390</td>
+<td>Launches minerUpdate goroutine for PoW chains — coordinates mining pause/resume with downloader sync events</td>
+<td>eth/backend_mining_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">67</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/backend.go#L646"><code>eth/backend.go</code></a></td>
+<td>CloseMining in Stop</td>
+<td>646</td>
+<td>Closes PoW mining goroutines before stopping other subsystems</td>
+<td>miner/miner_pow.go</td>
+</tr>
+</tbody>
+</table>
+<h2 id="eip-1559-decoupling">EIP-1559 Decoupling<a class="headerlink" href="#eip-1559-decoupling" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>File</th>
+<th>Name</th>
+<th>Lines</th>
+<th>Description</th>
+<th>Wires To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">68</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/chain_makers.go#L246"><code>core/chain_makers.go</code></a></td>
+<td>IsEIP1559 in GenerateChain header</td>
+<td>246,248</td>
+<td>Uses IsEIP1559 instead of IsLondon for base fee initialization in test chain generation</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">69</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/chain_makers.go#L518"><code>core/chain_makers.go</code></a></td>
+<td>IsEIP1559 in makeHeader</td>
+<td>518,520</td>
+<td>Uses IsEIP1559 instead of IsLondon for base fee calculation in test header construction</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">70</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/state_transition.go#L609"><code>core/state_transition.go</code></a></td>
+<td>IsEIP1559 in gas price</td>
+<td>609</td>
+<td>Uses IsEIP1559 instead of IsLondon to determine effective gas price calculation</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">71</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/txpool/legacypool/legacypool.go#L1261"><code>core/txpool/legacypool/legacypool.go</code></a></td>
+<td>IsEIP1559 in pool reset</td>
+<td>1261</td>
+<td>Uses IsEIP1559 instead of IsLondon for base fee tracking in transaction pool</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">72</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/gasprice/feehistory.go#L92"><code>eth/gasprice/feehistory.go</code></a></td>
+<td>IsEIP1559 in fee history</td>
+<td>92</td>
+<td>Uses IsEIP1559 instead of IsLondon for fee history base fee resolution</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">73</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/graphql/graphql.go#L785"><code>graphql/graphql.go</code></a></td>
+<td>IsEIP1559 in GraphQL baseFee</td>
+<td>785</td>
+<td>Uses IsEIP1559 instead of IsLondon for GraphQL base fee next-block estimation</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">74</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/internal/ethapi/simulate.go#L344"><code>internal/ethapi/simulate.go</code></a></td>
+<td>IsEIP1559 in simulation</td>
+<td>344</td>
+<td>Uses IsEIP1559 instead of IsLondon for base fee in block simulation</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">75</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/internal/ethapi/transaction_args.go#L226"><code>internal/ethapi/transaction_args.go</code></a></td>
+<td>IsEIP1559 in tx args</td>
+<td>226</td>
+<td>Uses IsEIP1559 instead of IsLondon for gas tip cap defaults in transaction arguments</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">76</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/miner/worker.go#L290"><code>miner/worker.go</code></a></td>
+<td>IsEIP1559 in miner</td>
+<td>290,292</td>
+<td>Uses IsEIP1559 instead of IsLondon for base fee initialization in block preparation</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="constants-variables">Constants &amp; Variables<a class="headerlink" href="#constants-variables" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>File</th>
+<th>Name</th>
+<th>Lines</th>
+<th>Description</th>
+<th>Wires To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">77</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/rawdb/ancient_scheme.go#L43-L44"><code>core/rawdb/ancient_scheme.go</code></a></td>
+<td>ChainFreezerDifficultyTable</td>
+<td>43-44</td>
+<td>Declares 'diffs' freezer table for storing total difficulty in ancient store</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">78</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/rawdb/ancient_scheme.go#L71"><code>core/rawdb/ancient_scheme.go</code></a></td>
+<td>Difficulty table in freezer schema</td>
+<td>71</td>
+<td>Registers the diffs (total-difficulty) table in chainFreezerTableConfigs — uncompressed (noSnappy: true, same as core-geth), non-prunable</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">79</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/headerchain.go#L42"><code>core/headerchain.go</code></a></td>
+<td>tdCacheLimit</td>
+<td>42</td>
+<td>LRU cache size constant (1024) for TD values</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">80</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/params/bootnodes_etc.go#L19-L34"><code>params/bootnodes_etc.go</code></a></td>
+<td>ClassicBootnodes, MordorBootnodes</td>
+<td>19-34</td>
+<td>Bootstrap node lists for ETC mainnet and Mordor testnet</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">81</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/params/bootnodes_etc.go#L37"><code>params/bootnodes_etc.go</code></a></td>
+<td>etcDNSPrefix + DNS discovery</td>
+<td>37,45-46,47-48</td>
+<td>DNS discovery prefix and tree URLs for ETC mainnet and Mordor</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="added-functions">Added Functions<a class="headerlink" href="#added-functions" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>File</th>
+<th>Name</th>
+<th>Lines</th>
+<th>Description</th>
+<th>Wires To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">82</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/ethconfig/config.go#L244-L266"><code>eth/ethconfig/config.go</code></a></td>
+<td>CreateConsensusEngineWithConfig</td>
+<td>244-266</td>
+<td>Consensus engine routing by config shape — any perpetual PoW config (IsPow) gets the ETCEngine, merge-track configs get the beacon wrapper</td>
+<td>consensus/etc</td>
+</tr>
+<tr>
+<td style="text-align: right;">83</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/peer.go#L72-L73"><code>eth/peer.go</code></a></td>
+<td>KnownBlock, AsyncSendNewBlock, AsyncSendNewBlockHash</td>
+<td>72-73,78-79,84-85</td>
+<td>PoW block propagation helpers — track known blocks and async broadcast to peers</td>
+<td>eth/handler_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">84</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/core/vm/eips.go#L169-L173"><code>core/vm/eips.go</code></a></td>
+<td>enable160</td>
+<td>169-173</td>
+<td>Enables EIP-160 (EXP gas increase) independently — ETC activates separately from EIP-158</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2 id="interface-additions">Interface Additions<a class="headerlink" href="#interface-additions" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>File</th>
+<th>Name</th>
+<th>Lines</th>
+<th>Description</th>
+<th>Wires To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">85</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/downloader/downloader.go#L234-L237"><code>eth/downloader/downloader.go</code></a></td>
+<td>BlockChain.InsertHeaderChain checkFreq</td>
+<td>234-237</td>
+<td>InsertHeaderChain takes the seal check frequency again, as before dde2da0ef — sparse seal checks during PoW snap sync</td>
+<td>eth/downloader/downloader_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">86</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/downloader/downloader.go#L199-L200"><code>eth/downloader/downloader.go</code></a></td>
+<td>BlockChain.GetTd</td>
+<td>199-200</td>
+<td>GetTd method added to BlockChain interface — required for TD-based PoW sync</td>
+<td>core/blockchain_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">87</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/downloader/peer.go#L68"><code>eth/downloader/peer.go</code></a></td>
+<td>Peer.Head()</td>
+<td>68</td>
+<td>Head() method in Peer interface — returns head hash and TD for PoW peer selection</td>
+<td>eth/protocols/eth/peer_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">88</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/ethstats/ethstats.go#L70"><code>ethstats/ethstats.go</code></a></td>
+<td>backend.GetTd</td>
+<td>70</td>
+<td>GetTd method added to ethstats backend interface — used for block stats reporting</td>
+<td>eth/api_backend_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">89</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/ethstats/ethstats.go#L86-L89"><code>ethstats/ethstats.go</code></a></td>
+<td>miningNodeBackend</td>
+<td>86-89</td>
+<td>Mining-node backend interface (fullNodeBackend + Miner) — restored from the #28623 removal, satisfied by EthAPIBackend via the revived Miner accessor</td>
+<td>eth/api_backend_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">90</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/internal/ethapi/backend.go#L87"><code>internal/ethapi/backend.go</code></a></td>
+<td>GetTd in Backend interface</td>
+<td>87</td>
+<td>Interface method for fetching total difficulty by block hash — removed in PR #30386, restored for ETC</td>
+<td>eth/api_backend_pow.go</td>
+</tr>
+</tbody>
+</table>
+<h2 id="import-additions">Import Additions<a class="headerlink" href="#import-additions" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>File</th>
+<th>Name</th>
+<th>Lines</th>
+<th>Description</th>
+<th>Wires To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">91</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/ethconfig/config.go#L28-L29"><code>eth/ethconfig/config.go</code></a></td>
+<td>consensus/etc and consensus/ethash imports</td>
+<td>28-29</td>
+<td>Adds imports for ETC consensus engine and Ethash configuration</td>
+<td>consensus/etc, consensus/ethash</td>
+</tr>
+<tr>
+<td style="text-align: right;">92</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/ethstats/ethstats.go#L42"><code>ethstats/ethstats.go</code></a></td>
+<td>miner import</td>
+<td>42</td>
+<td>Adds the miner package import for the restored miningNodeBackend interface</td>
+<td>miner/miner_pow.go</td>
+</tr>
+</tbody>
+</table>
+<h2 id="config-plumbing">Config Plumbing<a class="headerlink" href="#config-plumbing" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">#</th>
+<th>File</th>
+<th>Name</th>
+<th>Lines</th>
+<th>Description</th>
+<th>Wires To</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">93</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/handler.go#L131"><code>eth/handler.go</code></a></td>
+<td>handlerConfig.IsPow</td>
+<td>131</td>
+<td>Config field that propagates IsPow flag from ethconfig to handler</td>
+<td>eth/backend.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">94</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/handler.go#L225-L227"><code>eth/handler.go</code></a></td>
+<td>isPow initialization</td>
+<td>225-227</td>
+<td>Copies config.IsPow into handler struct during construction</td>
+<td>—</td>
+</tr>
+<tr>
+<td style="text-align: right;">95</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/backend.go#L378"><code>eth/backend.go</code></a></td>
+<td>IsPow passthrough</td>
+<td>378</td>
+<td>Passes IsPow from blockchain config to handler config</td>
+<td>eth/handler.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">96</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/backend.go#L379-L380"><code>eth/backend.go</code></a></td>
+<td>MESS flags passthrough</td>
+<td>379-380</td>
+<td>Passes MESSForceEnable/Disable from ethconfig to handler config</td>
+<td>eth/handler.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">97</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/backend.go#L388"><code>eth/backend.go</code></a></td>
+<td>etherbase seed in New</td>
+<td>388</td>
+<td>Seeds the mining etherbase from Miner.PendingFeeRecipient at backend construction — restored from the #28623 removal (etherbase: config.Miner.Etherbase); without it --mine dies at startup with 'etherbase missing'</td>
+<td>eth/backend_mining_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">98</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/backend.go#L495"><code>eth/backend.go</code></a></td>
+<td>isPow to MakeProtocols</td>
+<td>495</td>
+<td>Passes isPow flag to eth.MakeProtocols for protocol version selection</td>
+<td>eth/protocols/eth/handler.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">99</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/protocols/eth/handler.go#L137"><code>eth/protocols/eth/handler.go</code></a></td>
+<td>MakeProtocols versions param</td>
+<td>137</td>
+<td>MakeProtocols accepts versions []uint param to select protocol versions for PoW</td>
+<td>eth/protocols/eth/protocol_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">100</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/protocols/eth/handler.go#L204-L206"><code>eth/protocols/eth/handler.go</code></a></td>
+<td>versionHandlers registry</td>
+<td>204-206</td>
+<td>Map[uint]map[uint64]msgHandler{} — runtime registry for version-specific message handlers (ETH68 PoW handlers registered via init())</td>
+<td>eth/protocols/eth/handlers_pow.go</td>
+</tr>
+<tr>
+<td style="text-align: right;">101</td>
+<td><a href="https://github.com/diega/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/protocols/eth/handler.go#L294-L295"><code>eth/protocols/eth/handler.go</code></a></td>
+<td>versionHandlers dispatch</td>
+<td>294-295</td>
+<td>Fallback dispatch in handleMessage — checks versionHandlers map for version-specific handlers (ETH68 PoW messages)</td>
+<td>eth/protocols/eth/handlers_pow.go</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.sections", "navigation.expand", "navigation.top", "search.suggest", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../javascripts/version-tag.js"></script>
+      
+    
+  </body>
+</html>
