@@ -28,9 +28,9 @@ import (
 )
 
 // etcGenesisMarkerKeys are the config keys that identify the Ethereum Classic
-// genesis format. spiralBlock is left out: it is also a key of getc's own
-// chain config, and a file in the format that sets it always sets an earlier
-// fork key of this list.
+// genesis format. spiralBlock and waspBlock are left out: they are also keys of
+// getc's own chain config, and a file in the format that sets them always sets
+// an earlier fork key of this list.
 var etcGenesisMarkerKeys = []string{
 	"gasRepriceBlock", "dieHardBlock", "gothamBlock", "defuseDifficultyBombBlock",
 	"atlantisBlock", "aghartaBlock", "phoenixBlock", "thanosBlock", "magnetoBlock",
@@ -45,7 +45,7 @@ var etcGenesisFields = []string{
 
 // etcGenesisConfigKeys are the config keys of the format that getc reads;
 // others are ignored.
-var etcGenesisConfigKeys = append([]string{"chainId", "networkId", "ecip1017EraRounds", "homesteadBlock", "spiralBlock"}, etcGenesisMarkerKeys...)
+var etcGenesisConfigKeys = append([]string{"chainId", "networkId", "ecip1017EraRounds", "homesteadBlock", "spiralBlock", "waspBlock"}, etcGenesisMarkerKeys...)
 
 // etcGenesisConfig holds the config keys of the format.
 type etcGenesisConfig struct {
@@ -64,6 +64,7 @@ type etcGenesisConfig struct {
 	MagnetoBlock              *big.Int `json:"magnetoBlock"`
 	MystiqueBlock             *big.Int `json:"mystiqueBlock"`
 	SpiralBlock               *big.Int `json:"spiralBlock"`
+	WaspBlock                 *big.Int `json:"waspBlock"`
 }
 
 // DecodeGenesis decodes a genesis file into genesis. A file in the Ethereum
@@ -122,6 +123,7 @@ func (c *etcGenesisConfig) chainConfig() *params.ChainConfig {
 		ECIP1041Block:       c.DefuseDifficultyBombBlock,
 		ECIP1099Block:       c.ThanosBlock,
 		SpiralBlock:         c.SpiralBlock,
+		WaspBlock:           c.WaspBlock,
 		Ethash:              new(params.EthashConfig),
 	}
 	if c.GothamBlock != nil {

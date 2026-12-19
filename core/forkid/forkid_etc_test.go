@@ -20,6 +20,7 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/core"
 	"github.com/ethereum/go-ethereum/core/types"
 	"github.com/ethereum/go-ethereum/params"
@@ -146,6 +147,47 @@ func TestETCGenesisFormatForkID(t *testing.T) {
 					t.Errorf("%s: fork ID at block %d is %x, the preset's %x", tt.name, head, have, want)
 				}
 			}
+		}
+	}
+}
+
+// TestETCGenesisFormatWaspDevnet checks the genesis hash and fork IDs that
+// wasp-devnet-0 publishes for its genesis file.
+func TestETCGenesisFormatWaspDevnet(t *testing.T) {
+	genesis := new(core.Genesis)
+	err := core.DecodeGenesis(strings.NewReader(`{
+		"config": {
+			"chainId": 615271796, "networkId": 615271796, "homesteadBlock": 0,
+			"gasRepriceBlock": 0, "dieHardBlock": 0, "gothamBlock": 0,
+			"defuseDifficultyBombBlock": 0, "atlantisBlock": 0, "aghartaBlock": 0,
+			"phoenixBlock": 0, "thanosBlock": 0, "magnetoBlock": 0, "mystiqueBlock": 0,
+			"spiralBlock": 0, "waspBlock": 100, "ecip1017EraRounds": 5000000
+		},
+		"nonce": "0x0",
+		"timestamp": "0x6b25c900",
+		"extraData": "0x776173702d6465766e65742d30",
+		"gasLimit": "0x7a1200",
+		"difficulty": "0x1000000",
+		"mixhash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+		"coinbase": "0x0000000000000000000000000000000000000000",
+		"alloc": {}
+	}`), genesis)
+	if err != nil {
+		t.Fatal(err)
+	}
+	block := genesis.ToBlock()
+	if have, want := block.Hash(), common.HexToHash("0x4ae796ad25dfc961be00469749ee356b1433acdde5d13e6b0befa019514663e8"); have != want {
+		t.Errorf("genesis hash is %x, want %x", have, want)
+	}
+	for _, tt := range []struct {
+		head uint64
+		want ID
+	}{
+		{99, ID{Hash: checksumToBytes(0x3e50e531), Next: 100}},
+		{100, ID{Hash: checksumToBytes(0x259dae6b), Next: 0}},
+	} {
+		if have := NewID(genesis.Config, block, tt.head, 0); have != tt.want {
+			t.Errorf("fork ID at block %d is %v, want %v", tt.head, have, tt.want)
 		}
 	}
 }
