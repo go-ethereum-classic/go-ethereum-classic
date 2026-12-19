@@ -87,7 +87,7 @@ geth --datadir network --bootnodes <enode> console
 
 A file is read in this format when its `config` has, with a value other than `null`, one of the
 keys the format lists for recognising it, other than `spiralBlock`, which is also a key of getc's
-own genesis files; other genesis files are read as before, except that their `networkId`, if set,
+own genesis files (as is `waspBlock`); other genesis files are read as before, except that their `networkId`, if set,
 is also used when `--networkid` is not given. As in EIP-7949, getc reads the top-level fields and
 `config` keys the format defines, with their exact names, and ignores the others; `alloc` is required, as in go-ethereum. Each key sets the chain config fields of the
 `--classic` and `--mordor` presets:
@@ -107,6 +107,7 @@ is also used when `--networkid` is not given. As in EIP-7949, getc reads the top
 | `magnetoBlock` | `berlinBlock` |
 | `mystiqueBlock` | `londonBlock` |
 | `spiralBlock` | `spiralBlock` |
+| `waspBlock` | `waspBlock` ([ECIP-1132](https://ecips.ethereumclassic.org/ECIPs/ecip-1132); used by the Wasp devnets) |
 | `ecip1017EraRounds` | `ecip1017EraRounds`, when `gothamBlock` is set (5,000,000 when absent) |
 | `networkId` | `networkId`, used when `--networkid` is not given (`chainId` when absent) |
 
