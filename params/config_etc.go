@@ -177,6 +177,9 @@ func (c *ChainConfig) describePoWForks() string {
 	if c.SpiralBlock != nil {
 		s += fmt.Sprintf(" - Spiral:                      #%-8v\n", c.SpiralBlock)
 	}
+	if c.WaspBlock != nil {
+		s += fmt.Sprintf(" - Wasp:                        #%-8v\n", c.WaspBlock)
+	}
 	return s
 }
 
@@ -185,20 +188,19 @@ func (c *ChainConfig) IsSpiral(num *big.Int) bool {
 	return isBlockForked(c.SpiralBlock, num)
 }
 
+// IsWasp returns whether num is either equal to the Wasp fork block or greater.
+func (c *ChainConfig) IsWasp(num *big.Int) bool {
+	return isBlockForked(c.WaspBlock, num)
+}
+
 // IsEIP1559 returns whether EIP-1559 (fee market) is active at the given block.
-// To date no perpetual PoW chain (ethash with no terminal total difficulty)
-// has activated a fee market: they run London as Mystique, i.e. the London
-// opcodes WITHOUT the fee market, so this defaults to false when IsPow. For
-// every other chain, IsEIP1559 is equivalent to IsLondon.
-//
-// This is a default, not a law of nature: a future fee-market activation on
-// ETC (e.g. ECIP-1120, which keeps the EIP-1559 mechanics and changes only
-// the base-fee disposition) would ship with its own activation key, checked
-// here ahead of the PoW default — everything downstream (base fee calc,
-// header validation, txpool, signer, RPC) already dispatches on this method.
+// Perpetual PoW chains (ethash with no terminal total difficulty) run London
+// without the fee market (Mystique) and adopt it at Wasp, with the base fee
+// pinned at zero (ECIP-1131). For every other chain, IsEIP1559 is equivalent
+// to IsLondon.
 func (c *ChainConfig) IsEIP1559(num *big.Int) bool {
 	if c.IsPow() {
-		return false // no perpetual PoW chain has activated a fee market so far
+		return c.IsWasp(num) // ECIP-1131: the fee market with the base fee pinned at zero
 	}
 	return c.IsLondon(num)
 }
@@ -275,6 +277,9 @@ func (c *ChainConfig) checkCompatibleETC(newcfg *ChainConfig, headNumber *big.In
 	if isForkBlockIncompatible(c.SpiralBlock, newcfg.SpiralBlock, headNumber) {
 		return newBlockCompatError("Spiral fork block", c.SpiralBlock, newcfg.SpiralBlock)
 	}
+	if isForkBlockIncompatible(c.WaspBlock, newcfg.WaspBlock, headNumber) {
+		return newBlockCompatError("Wasp fork block", c.WaspBlock, newcfg.WaspBlock)
+	}
 	if isForkBlockIncompatible(c.ECIP1010Transition, newcfg.ECIP1010Transition, headNumber) {
 		return newBlockCompatError("ECIP-1010 (DieHard) transition", c.ECIP1010Transition, newcfg.ECIP1010Transition)
 	}
@@ -319,6 +324,7 @@ func (c *ChainConfig) checkConfigForkOrderETC() error {
 		{"berlinBlock (Magneto)", c.BerlinBlock},
 		{"londonBlock (Mystique)", c.LondonBlock},
 		{"spiralBlock (Spiral)", c.SpiralBlock},
+		{"waspBlock (Wasp)", c.WaspBlock},
 	} {
 		if cur.block == nil {
 			continue // optional: presence not required, only ordering

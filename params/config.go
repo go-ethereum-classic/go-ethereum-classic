@@ -358,6 +358,7 @@ type ChainConfig struct {
 	ECIP1041Block *big.Int `json:"ecip1041Block,omitempty"` // ECIP-1041 bomb disposal
 	ECIP1099Block *big.Int `json:"ecip1099Block,omitempty"` // ECIP-1099 Etchash (60k epochs)
 	SpiralBlock   *big.Int `json:"spiralBlock,omitempty"`   // ETC Spiral fork (partial Shanghai)
+	WaspBlock     *big.Int `json:"waspBlock,omitempty"`     // ETC Wasp fork (ECIP-1132)
 	// Configuration fields (no "Block" suffix - excluded from Fork ID)
 	NetworkID          uint64   `json:"networkId,omitempty"`          // eth protocol network ID (0 = chain ID)
 	ECIP1017EraRounds  *big.Int `json:"ecip1017EraRounds,omitempty"`  // ECIP-1017 era length (5M mainnet, 2M Mordor)
@@ -1069,6 +1070,9 @@ func (c *ChainConfig) BaseFeeChangeDenominator() uint64 {
 
 // ElasticityMultiplier bounds the maximum gas limit an EIP-1559 block may have.
 func (c *ChainConfig) ElasticityMultiplier() uint64 {
+	if c.IsPow() {
+		return 1 // ECIP-1131: the gas target is the gas limit
+	}
 	return DefaultElasticityMultiplier
 }
 
@@ -1339,6 +1343,7 @@ type Rules struct {
 	IsEIP1559                                               bool
 	IsMystique                                              bool
 	IsSpiral                                                bool
+	IsWasp                                                  bool
 }
 
 // Rules ensures c's ChainID is not nil.
@@ -1370,5 +1375,6 @@ func (c *ChainConfig) Rules(num *big.Int, isMerge bool, timestamp uint64) Rules 
 		IsBogota:         isMerge && c.IsBogota(num, timestamp),
 		IsMystique:       c.IsLondon(num) && !c.IsEIP1559(num),
 		IsSpiral:         isSpiral,
+		IsWasp:           c.IsWasp(num),
 	}
 }
