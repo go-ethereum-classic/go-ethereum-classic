@@ -152,12 +152,13 @@ func TestETCGenesisFormatForkID(t *testing.T) {
 }
 
 // TestETCGenesisFormatWaspDevnet checks the genesis hash and fork IDs that
-// wasp-devnet-0 publishes for its genesis file.
+// wasp-devnet-0 publishes for its genesis file
+// (https://github.com/etc-clients/devnets/tree/main/wasp-devnet-0).
 func TestETCGenesisFormatWaspDevnet(t *testing.T) {
 	genesis := new(core.Genesis)
 	err := core.DecodeGenesis(strings.NewReader(`{
 		"config": {
-			"chainId": 615271796, "networkId": 615271796, "homesteadBlock": 0,
+			"chainId": 655271796, "networkId": 655271796, "homesteadBlock": 0,
 			"gasRepriceBlock": 0, "dieHardBlock": 0, "gothamBlock": 0,
 			"defuseDifficultyBombBlock": 0, "atlantisBlock": 0, "aghartaBlock": 0,
 			"phoenixBlock": 0, "thanosBlock": 0, "magnetoBlock": 0, "mystiqueBlock": 0,
