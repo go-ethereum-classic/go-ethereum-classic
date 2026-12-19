@@ -1238,7 +1238,7 @@
 </tr>
 <tr>
 <td>Changed</td>
-<td><strong>+40 -3</strong></td>
+<td><strong>+41 -4</strong></td>
 </tr>
 </tbody>
 </table>
@@ -1246,7 +1246,7 @@
 <p>Register ETC flags and network selection</p>
 </blockquote>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gh">diff --git a/cmd/utils/flags.go b/cmd/utils/flags.go</span>
-<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gh">index c46ddf8e6..b218d2d15 100644</span>
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gh">index c46ddf8e6..33854ab06 100644</span>
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gd">--- a/cmd/utils/flags.go</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="gi">+++ b/cmd/utils/flags.go</span>
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gu">@@ -1164,9 +1164,10 @@ var (</span>
@@ -1330,27 +1330,33 @@
 <a id="__codelineno-0-83" name="__codelineno-0-83" href="#__codelineno-0-83"></a><span class="w"> </span>   case ctx.Bool(DeveloperFlag.Name):
 <a id="__codelineno-0-84" name="__codelineno-0-84" href="#__codelineno-0-84"></a><span class="w"> </span>       cfg.NetworkId = 1337
 <a id="__codelineno-0-85" name="__codelineno-0-85" href="#__codelineno-0-85"></a><span class="w"> </span>       cfg.SyncMode = ethconfig.FullSync
-<a id="__codelineno-0-86" name="__codelineno-0-86" href="#__codelineno-0-86"></a><span class="gu">@@ -2120,7 +2152,8 @@ func SetEthConfig(ctx *cli.Context, stack *node.Node, cfg *ethconfig.Config) {</span>
-<a id="__codelineno-0-87" name="__codelineno-0-87" href="#__codelineno-0-87"></a><span class="w"> </span>       }
-<a id="__codelineno-0-88" name="__codelineno-0-88" href="#__codelineno-0-88"></a><span class="w"> </span>       cfg.Genesis = genesis
-<a id="__codelineno-0-89" name="__codelineno-0-89" href="#__codelineno-0-89"></a><span class="w"> </span>   default:
-<a id="__codelineno-0-90" name="__codelineno-0-90" href="#__codelineno-0-90"></a><span class="gd">-       if ctx.Uint64(NetworkIdFlag.Name) == 1 {</span>
-<a id="__codelineno-0-91" name="__codelineno-0-91" href="#__codelineno-0-91"></a><span class="gi">+       // Only set mainnet DNS defaults if NetworkId==1 AND not using ETC (which also uses NetworkId=1)</span>
-<a id="__codelineno-0-92" name="__codelineno-0-92" href="#__codelineno-0-92"></a><span class="gi">+       if cfg.NetworkId == 1 &amp;&amp; !ctx.Bool(ClassicFlag.Name) {</span>
-<a id="__codelineno-0-93" name="__codelineno-0-93" href="#__codelineno-0-93"></a><span class="w"> </span>           SetDNSDiscoveryDefaults(cfg, params.MainnetGenesisHash)
-<a id="__codelineno-0-94" name="__codelineno-0-94" href="#__codelineno-0-94"></a><span class="w"> </span>       }
-<a id="__codelineno-0-95" name="__codelineno-0-95" href="#__codelineno-0-95"></a><span class="w"> </span>   }
-<a id="__codelineno-0-96" name="__codelineno-0-96" href="#__codelineno-0-96"></a><span class="gu">@@ -2528,6 +2561,10 @@ func MakeGenesis(ctx *cli.Context) *core.Genesis {</span>
-<a id="__codelineno-0-97" name="__codelineno-0-97" href="#__codelineno-0-97"></a><span class="w"> </span>       genesis = core.DefaultSepoliaGenesisBlock()
-<a id="__codelineno-0-98" name="__codelineno-0-98" href="#__codelineno-0-98"></a><span class="w"> </span>   case ctx.Bool(HoodiFlag.Name):
-<a id="__codelineno-0-99" name="__codelineno-0-99" href="#__codelineno-0-99"></a><span class="w"> </span>       genesis = core.DefaultHoodiGenesisBlock()
-<a id="__codelineno-0-100" name="__codelineno-0-100" href="#__codelineno-0-100"></a><span class="gi">+   case ctx.Bool(ClassicFlag.Name):</span>
-<a id="__codelineno-0-101" name="__codelineno-0-101" href="#__codelineno-0-101"></a><span class="gi">+       genesis = core.DefaultClassicGenesisBlock()</span>
-<a id="__codelineno-0-102" name="__codelineno-0-102" href="#__codelineno-0-102"></a><span class="gi">+   case ctx.Bool(MordorFlag.Name):</span>
-<a id="__codelineno-0-103" name="__codelineno-0-103" href="#__codelineno-0-103"></a><span class="gi">+       genesis = core.DefaultMordorGenesisBlock()</span>
-<a id="__codelineno-0-104" name="__codelineno-0-104" href="#__codelineno-0-104"></a><span class="w"> </span>   case ctx.Bool(DeveloperFlag.Name):
-<a id="__codelineno-0-105" name="__codelineno-0-105" href="#__codelineno-0-105"></a><span class="w"> </span>       Fatalf("Developer chains are ephemeral")
-<a id="__codelineno-0-106" name="__codelineno-0-106" href="#__codelineno-0-106"></a><span class="w"> </span>   }
+<a id="__codelineno-0-86" name="__codelineno-0-86" href="#__codelineno-0-86"></a><span class="gu">@@ -2115,12 +2147,13 @@ func SetEthConfig(ctx *cli.Context, stack *node.Node, cfg *ethconfig.Config) {</span>
+<a id="__codelineno-0-87" name="__codelineno-0-87" href="#__codelineno-0-87"></a><span class="w"> </span>       defer f.Close()
+<a id="__codelineno-0-88" name="__codelineno-0-88" href="#__codelineno-0-88"></a>
+<a id="__codelineno-0-89" name="__codelineno-0-89" href="#__codelineno-0-89"></a><span class="w"> </span>       genesis := new(core.Genesis)
+<a id="__codelineno-0-90" name="__codelineno-0-90" href="#__codelineno-0-90"></a><span class="gd">-       if err := json.NewDecoder(f).Decode(genesis); err != nil {</span>
+<a id="__codelineno-0-91" name="__codelineno-0-91" href="#__codelineno-0-91"></a><span class="gi">+       if err := core.DecodeGenesis(f, genesis); err != nil {</span>
+<a id="__codelineno-0-92" name="__codelineno-0-92" href="#__codelineno-0-92"></a><span class="w"> </span>           Fatalf("Invalid genesis file: %v", err)
+<a id="__codelineno-0-93" name="__codelineno-0-93" href="#__codelineno-0-93"></a><span class="w"> </span>       }
+<a id="__codelineno-0-94" name="__codelineno-0-94" href="#__codelineno-0-94"></a><span class="w"> </span>       cfg.Genesis = genesis
+<a id="__codelineno-0-95" name="__codelineno-0-95" href="#__codelineno-0-95"></a><span class="w"> </span>   default:
+<a id="__codelineno-0-96" name="__codelineno-0-96" href="#__codelineno-0-96"></a><span class="gd">-       if ctx.Uint64(NetworkIdFlag.Name) == 1 {</span>
+<a id="__codelineno-0-97" name="__codelineno-0-97" href="#__codelineno-0-97"></a><span class="gi">+       // Only set mainnet DNS defaults if NetworkId==1 AND not using ETC (which also uses NetworkId=1)</span>
+<a id="__codelineno-0-98" name="__codelineno-0-98" href="#__codelineno-0-98"></a><span class="gi">+       if cfg.NetworkId == 1 &amp;&amp; !ctx.Bool(ClassicFlag.Name) {</span>
+<a id="__codelineno-0-99" name="__codelineno-0-99" href="#__codelineno-0-99"></a><span class="w"> </span>           SetDNSDiscoveryDefaults(cfg, params.MainnetGenesisHash)
+<a id="__codelineno-0-100" name="__codelineno-0-100" href="#__codelineno-0-100"></a><span class="w"> </span>       }
+<a id="__codelineno-0-101" name="__codelineno-0-101" href="#__codelineno-0-101"></a><span class="w"> </span>   }
+<a id="__codelineno-0-102" name="__codelineno-0-102" href="#__codelineno-0-102"></a><span class="gu">@@ -2528,6 +2561,10 @@ func MakeGenesis(ctx *cli.Context) *core.Genesis {</span>
+<a id="__codelineno-0-103" name="__codelineno-0-103" href="#__codelineno-0-103"></a><span class="w"> </span>       genesis = core.DefaultSepoliaGenesisBlock()
+<a id="__codelineno-0-104" name="__codelineno-0-104" href="#__codelineno-0-104"></a><span class="w"> </span>   case ctx.Bool(HoodiFlag.Name):
+<a id="__codelineno-0-105" name="__codelineno-0-105" href="#__codelineno-0-105"></a><span class="w"> </span>       genesis = core.DefaultHoodiGenesisBlock()
+<a id="__codelineno-0-106" name="__codelineno-0-106" href="#__codelineno-0-106"></a><span class="gi">+   case ctx.Bool(ClassicFlag.Name):</span>
+<a id="__codelineno-0-107" name="__codelineno-0-107" href="#__codelineno-0-107"></a><span class="gi">+       genesis = core.DefaultClassicGenesisBlock()</span>
+<a id="__codelineno-0-108" name="__codelineno-0-108" href="#__codelineno-0-108"></a><span class="gi">+   case ctx.Bool(MordorFlag.Name):</span>
+<a id="__codelineno-0-109" name="__codelineno-0-109" href="#__codelineno-0-109"></a><span class="gi">+       genesis = core.DefaultMordorGenesisBlock()</span>
+<a id="__codelineno-0-110" name="__codelineno-0-110" href="#__codelineno-0-110"></a><span class="w"> </span>   case ctx.Bool(DeveloperFlag.Name):
+<a id="__codelineno-0-111" name="__codelineno-0-111" href="#__codelineno-0-111"></a><span class="w"> </span>       Fatalf("Developer chains are ephemeral")
+<a id="__codelineno-0-112" name="__codelineno-0-112" href="#__codelineno-0-112"></a><span class="w"> </span>   }
 </code></pre></div>
 <p><a href="../../../subsystem-cli-config-and-genesis/">← Back to CLI, Config &amp; Genesis</a></p>
 

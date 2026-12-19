@@ -1384,15 +1384,15 @@
 </tr>
 <tr>
 <td>Identical patches</td>
-<td style="text-align: right;">81</td>
+<td style="text-align: right;">80</td>
 </tr>
 <tr>
 <td>Changed patches</td>
-<td style="text-align: right;">96</td>
+<td style="text-align: right;">97</td>
 </tr>
 <tr>
 <td>… of which only context or line positions</td>
-<td style="text-align: right;">46</td>
+<td style="text-align: right;">44</td>
 </tr>
 <tr>
 <td>Only in v1.17.4</td>
@@ -1400,7 +1400,7 @@
 </tr>
 <tr>
 <td>Only in v1.17.11</td>
-<td style="text-align: right;">14</td>
+<td style="text-align: right;">18</td>
 </tr>
 </tbody>
 </table>
@@ -1465,6 +1465,14 @@
 <td style="text-align: right;">+344 -0</td>
 <td>🧪 test: Rollbacks not undone by receipts, deletion of frozen PoW blocks, receipts without seal checks, TD of every live block.</td>
 <td><a href="core-blockchain_etc_test-go/">view</a></td>
+</tr>
+<tr>
+<td><code>core/forkid/forkid_etc_test.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+103 -0</td>
+<td style="text-align: right;">+151 -0</td>
+<td>✨ feature: A config read from the format has the fork ID of its preset at every fork block and the block before.</td>
+<td><a href="core-forkid-forkid_etc_test-go/">view</a></td>
 </tr>
 <tr>
 <td><code>core/headerchain_etc_test.go</code></td>
@@ -1594,6 +1602,14 @@
 <td><a href="gitignore/">view</a></td>
 </tr>
 <tr>
+<td><code>README.md</code></td>
+<td>📝</td>
+<td style="text-align: right;">+69 -25</td>
+<td style="text-align: right;">+118 -25</td>
+<td>✨ feature: Custom Ethereum Classic networks: the genesis format, how getc reads it and the translation table.</td>
+<td><a href="readme-md/">view</a></td>
+</tr>
+<tr>
 <td><code>build/ci.go</code></td>
 <td>📝</td>
 <td style="text-align: right;">+0 -1</td>
@@ -1717,8 +1733,8 @@
 <td><code>cmd/utils/flags.go</code></td>
 <td>📝</td>
 <td style="text-align: right;">+41 -4</td>
-<td style="text-align: right;">+40 -3</td>
-<td>🔼 upstream: Holesky is gone from upstream's exclusive network flags.</td>
+<td style="text-align: right;">+41 -4</td>
+<td>🔼 upstream: Holesky is gone from upstream's exclusive network flags. --override.genesis decodes the file with core.DecodeGenesis.</td>
 <td><a href="cmd-utils-flags-go/">view</a></td>
 </tr>
 <tr>
@@ -1765,8 +1781,8 @@
 <td><code>eth/backend.go</code></td>
 <td>📝</td>
 <td style="text-align: right;">+53 -12</td>
-<td style="text-align: right;">+44 -3</td>
-<td>🔼 upstream: Same as eth/handler.go: the config literal no longer needs realigning.</td>
+<td style="text-align: right;">+47 -3</td>
+<td>🔼 upstream: Same as eth/handler.go: the config literal no longer needs realigning. Without --networkid, the network ID comes from the chain config's networkId when it is set.</td>
 <td><a href="eth-backend-go/">view</a></td>
 </tr>
 <tr>
@@ -1824,6 +1840,14 @@
 <td style="text-align: right;">+9 -6</td>
 <td>🔼 upstream: Upstream restructured GetHeaderByNumber with an early return; the fork's TD-aware marshaller follows it.</td>
 <td><a href="internal-ethapi-api-go/">view</a></td>
+</tr>
+<tr>
+<td><code>params/config.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+41 -1</td>
+<td style="text-align: right;">+42 -1</td>
+<td>✨ feature: NetworkID field, set by the networkId of a genesis file; out of the fork ID.</td>
+<td><a href="params-config-go/">view</a></td>
 </tr>
 <tr>
 <td><code>version/version.go</code></td>
@@ -1890,6 +1914,18 @@
 <td>🧪 test: Drops upstream's new Amsterdam window check, which the PoW fixture cannot meet.</td>
 </tr>
 <tr>
+<td><code>cmd/geth/chaincmd.go</code></td>
+<td>MOD</td>
+<td style="text-align: right;">+1 -1</td>
+<td>✨ feature: geth init decodes the genesis file with core.DecodeGenesis, which reads the Ethereum Classic genesis format.</td>
+</tr>
+<tr>
+<td><code>cmd/geth/genesis_etc_test.go</code></td>
+<td>NEW</td>
+<td style="text-align: right;">+64 -0</td>
+<td>✨ feature: geth init of an empty datadir with the Mordor file gives the Mordor genesis hash and network ID.</td>
+</tr>
+<tr>
 <td><code>cmd/utils/cmd.go</code></td>
 <td>MOD</td>
 <td style="text-align: right;">+8 -0</td>
@@ -1906,6 +1942,18 @@
 <td>MOD</td>
 <td style="text-align: right;">+11 -11</td>
 <td>🔄 restored: InsertHeaderChain calls pass the seal check frequency, as before dde2da0ef.</td>
+</tr>
+<tr>
+<td><code>core/genesis_format_etc.go</code></td>
+<td>NEW</td>
+<td style="text-align: right;">+139 -0</td>
+<td>✨ feature: Reads the Ethereum Classic genesis format: detection by its fork keys, exact key names, translation of each fork key to the chain config fields of the Classic and Mordor presets.</td>
+</tr>
+<tr>
+<td><code>core/genesis_format_etc_test.go</code></td>
+<td>NEW</td>
+<td style="text-align: right;">+278 -0</td>
+<td>✨ feature: Mainnet and Mordor files built from the presets' alloc give the presets' hash and chain config; unknown and absent keys, null keys, mixhash, era rounds, alloc and getc's own genesis files.</td>
 </tr>
 <tr>
 <td><code>core/rawdb/accessors_chain_test.go</code></td>
@@ -1964,9 +2012,8 @@
 </tbody>
 </table>
 <details>
-<summary>46 patches differ only in context or line positions</summary>
+<summary>44 patches differ only in context or line positions</summary>
 <ul>
-<li><code>README.md</code></li>
 <li><code>cmd/geth/config.go</code></li>
 <li><code>consensus/ethash/consensus.go</code></li>
 <li><code>core/chain_makers.go</code></li>
@@ -2011,12 +2058,11 @@
 <li><code>internal/ethapi/transaction_args_test.go</code></li>
 <li><code>miner/worker.go</code></li>
 <li><code>node/config.go</code></li>
-<li><code>params/config.go</code></li>
 </ul>
 </details>
 
 <details>
-<summary>81 identical patches</summary>
+<summary>80 identical patches</summary>
 <ul>
 <li><code>cmd/devp2p/internal/ethtest/chain.go</code></li>
 <li><code>cmd/devp2p/internal/ethtest/testdata/chain.rlp</code></li>
@@ -2044,7 +2090,6 @@
 <li><code>core/evm.go</code></li>
 <li><code>core/forkchoice_pow.go</code></li>
 <li><code>core/forkchoice_preserve_pow_test.go</code></li>
-<li><code>core/forkid/forkid_etc_test.go</code></li>
 <li><code>core/genesis_etc.go</code></li>
 <li><code>core/genesis_etc_test.go</code></li>
 <li><code>core/genesis_hash_etc_test.go</code></li>
