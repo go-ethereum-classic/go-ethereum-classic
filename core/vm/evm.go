@@ -167,6 +167,8 @@ func NewEVM(blockCtx BlockContext, statedb StateDB, chainConfig *params.ChainCon
 		evm.table = &pragueInstructionSet
 	case evm.chainRules.IsCancun:
 		evm.table = &cancunInstructionSet
+	case evm.chainRules.IsWasp:
+		evm.table = &waspInstructionSet
 	case evm.chainRules.IsSpiral:
 		evm.table = &spiralInstructionSet
 	case evm.chainRules.IsShanghai:
@@ -720,7 +722,7 @@ func (evm *EVM) Create2(caller common.Address, code []byte, gas GasBudget, endow
 // EIP-7702 delegations from Prague and EIP-7851 delegations from Bogota.
 func (evm *EVM) resolveCode(addr common.Address) []byte {
 	code := evm.StateDB.GetCode(addr)
-	if !evm.chainRules.IsPrague {
+	if !evm.chainRules.IsPrague && !evm.chainRules.IsWasp {
 		return code
 	}
 	if target, ok := types.ParseDelegationForFork(code, evm.chainRules.IsBogota); ok {
@@ -735,7 +737,7 @@ func (evm *EVM) resolveCode(addr common.Address) []byte {
 // delegation designator. Although this is not accessible in the EVM it is used
 // internally to associate jumpdest analysis to code.
 func (evm *EVM) resolveCodeHash(addr common.Address) common.Hash {
-	if evm.chainRules.IsPrague {
+	if evm.chainRules.IsPrague || evm.chainRules.IsWasp {
 		code := evm.StateDB.GetCode(addr)
 		if target, ok := types.ParseDelegationForFork(code, evm.chainRules.IsBogota); ok {
 			// Note we only follow one level of delegation.

@@ -45,6 +45,8 @@ func MakeSigner(config *params.ChainConfig, blockNumber *big.Int, blockTime uint
 		signer = NewPragueSigner(config.ChainID)
 	case config.IsCancun(blockNumber, blockTime):
 		signer = NewCancunSigner(config.ChainID)
+	case config.IsWasp(blockNumber):
+		signer = NewWaspSigner(config.ChainID)
 	case config.IsEIP1559(blockNumber):
 		signer = NewLondonSigner(config.ChainID)
 	case config.IsBerlin(blockNumber):
@@ -74,6 +76,8 @@ func LatestSigner(config *params.ChainConfig) Signer {
 			signer = NewPragueSigner(config.ChainID)
 		case config.CancunTime != nil:
 			signer = NewCancunSigner(config.ChainID)
+		case config.WaspBlock != nil:
+			signer = NewWaspSigner(config.ChainID)
 		case config.LondonBlock != nil:
 			signer = NewLondonSigner(config.ChainID)
 		case config.BerlinBlock != nil:

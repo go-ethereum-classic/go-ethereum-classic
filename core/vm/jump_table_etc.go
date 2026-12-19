@@ -21,11 +21,13 @@ import "github.com/ethereum/go-ethereum/params"
 var (
 	mystiqueInstructionSet JumpTable
 	spiralInstructionSet   JumpTable
+	waspInstructionSet     JumpTable
 )
 
 func init() {
 	mystiqueInstructionSet = newMystiqueInstructionSet()
 	spiralInstructionSet = newSpiralInstructionSet()
+	waspInstructionSet = newWaspInstructionSet()
 }
 
 // newMystiqueInstructionSet returns the ETC Mystique (ECIP-1104) instruction set.
@@ -47,10 +49,23 @@ func newSpiralInstructionSet() JumpTable {
 	return validate(instructionSet)
 }
 
+// newWaspInstructionSet returns the ETC Wasp (ECIP-1132) instruction set.
+// Wasp = Spiral + EIP-1153 (transient storage) + EIP-5656 (MCOPY) + EIP-6780
+// (SELFDESTRUCT only in the same transaction) + EIP-7702 (set code for an EOA).
+// It does not include EIP-3198 (BASEFEE) or the blob opcodes.
+func newWaspInstructionSet() JumpTable {
+	instructionSet := newSpiralInstructionSet()
+	enable1153(&instructionSet) // EIP-1153 "Transient Storage"
+	enable5656(&instructionSet) // EIP-5656 (MCOPY opcode)
+	enable6780(&instructionSet) // EIP-6780 SELFDESTRUCT only in same transaction
+	enable7702(&instructionSet) // EIP-7702 Setcode transaction type
+	return validate(instructionSet)
+}
+
 // isETCInstructionSet reports whether the rules select an instruction set that
 // only exists on ETC. The generated interpreter resolves its fork gates from
 // the upstream fork lanes (PUSH0 on Shanghai, which Spiral never activates), so
 // these sets have to run the table loop.
 func isETCInstructionSet(rules *params.Rules) bool {
-	return rules.IsMystique || rules.IsSpiral
+	return rules.IsMystique || rules.IsSpiral || rules.IsWasp
 }

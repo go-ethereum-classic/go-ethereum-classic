@@ -58,13 +58,13 @@ func VerifyEIP1559Header(config *params.ChainConfig, parent, header *types.Heade
 
 // CalcBaseFee calculates the basefee of the header.
 func CalcBaseFee(config *params.ChainConfig, parent *types.Header) *big.Int {
+	// ECIP-1131: perpetual PoW chains pin the base fee at zero.
+	if config.IsPow() {
+		return new(big.Int)
+	}
 	// If the current block is the first EIP-1559 block, return the InitialBaseFee.
 	if !config.IsLondon(parent.Number) {
 		return new(big.Int).SetUint64(params.InitialBaseFee)
-	}
-	// If London is active but EIP-1559 is not (e.g., ETC Mystique), return 0.
-	if !config.IsEIP1559(parent.Number) {
-		return common.Big0
 	}
 
 	parentGasTarget := parent.GasLimit / config.ElasticityMultiplier()

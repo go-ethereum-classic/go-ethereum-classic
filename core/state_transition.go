@@ -602,7 +602,7 @@ func (st *stateTransition) preCheck(rules params.Rules) error {
 
 		// EIP-7702 exempts the delegation designator from EIP-3607, from Prague on.
 		// An EIP-7851 delegation is not exempt, since its ECDSA key is disabled.
-		if len(code) > 0 && !(types.IsEIP7702Delegation(code) && rules.IsPrague) {
+		if len(code) > 0 && !(types.IsEIP7702Delegation(code) && (rules.IsPrague || rules.IsWasp)) {
 			return fmt.Errorf("%w: address %v, len(code): %d", ErrSenderNoEOA, msg.From.Hex(), len(code))
 		}
 	}
@@ -671,7 +671,7 @@ func (st *stateTransition) preCheck(rules params.Rules) error {
 	}
 	// Check that EIP-7702 authorization list signatures are well formed.
 	if msg.SetCodeAuthorizations != nil {
-		if !rules.IsPrague {
+		if !rules.IsPrague && !rules.IsWasp {
 			return fmt.Errorf("%w: setcode tx (sender %v)", ErrTxTypeNotSupported, msg.From)
 		}
 		if err := CheckSetCodeTx(msg.To, msg.SetCodeAuthorizations); err != nil {

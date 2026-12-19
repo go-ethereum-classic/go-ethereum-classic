@@ -81,7 +81,7 @@ func ValidateTransaction(tx *types.Transaction, head *types.Header, signer types
 	if !rules.IsCancun && tx.Type() == types.BlobTxType {
 		return fmt.Errorf("%w: type %d rejected, pool not yet in Cancun", core.ErrTxTypeNotSupported, tx.Type())
 	}
-	if !rules.IsPrague && tx.Type() == types.SetCodeTxType {
+	if !rules.IsPrague && !rules.IsWasp && tx.Type() == types.SetCodeTxType {
 		return fmt.Errorf("%w: type %d rejected, pool not yet in Prague", core.ErrTxTypeNotSupported, tx.Type())
 	}
 	// Check whether the init code size has been exceeded

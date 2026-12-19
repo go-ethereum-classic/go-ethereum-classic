@@ -34,6 +34,8 @@ func LookupInstructionSet(rules params.Rules) (JumpTable, error) {
 		return newPragueInstructionSet(), nil
 	case rules.IsCancun:
 		return newCancunInstructionSet(), nil
+	case rules.IsWasp:
+		return newWaspInstructionSet(), nil
 	case rules.IsSpiral:
 		return newSpiralInstructionSet(), nil
 	case rules.IsShanghai:

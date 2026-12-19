@@ -515,6 +515,8 @@ func (g *Genesis) toBlockWithRoot(root common.Hash) *types.Block {
 	if g.Config != nil && g.Config.IsEIP1559(common.Big0) {
 		if g.BaseFee != nil {
 			head.BaseFee = g.BaseFee
+		} else if g.Config.IsPow() {
+			head.BaseFee = new(big.Int) // ECIP-1131: pinned at zero
 		} else {
 			head.BaseFee = new(big.Int).SetUint64(params.InitialBaseFee)
 		}

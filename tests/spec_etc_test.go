@@ -74,6 +74,7 @@ var etcSpecForks = []struct {
 	{"Magneto", func(c *params.ChainConfig, b *big.Int) { c.BerlinBlock = b }},
 	{"Mystique", func(c *params.ChainConfig, b *big.Int) { c.LondonBlock = b }},
 	{"Spiral", func(c *params.ChainConfig, b *big.Int) { c.SpiralBlock = b }},
+	{"Wasp", func(c *params.ChainConfig, b *big.Int) { c.WaspBlock = b }},
 }
 
 // etcSpecConfig returns a PoW config with the first n ETC forks active from

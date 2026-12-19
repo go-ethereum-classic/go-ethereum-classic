@@ -22,8 +22,8 @@
 //   - ECIP-1010/1041: Difficulty bomb handling (via ECIP1010Transition/ECIP1041Block;
 //     without those keys the standard ethash bomb schedule applies)
 //   - ECIP-1099: Etchash, 60k block epochs instead of 30k (via ECIP1099Block)
-//   - London fork without EIP-1559 (Mystique) — the current rule for perpetual
-//     PoW chains (see params.ChainConfig.IsEIP1559)
+//   - London fork without EIP-1559 (Mystique), and EIP-1559 with the base fee
+//     pinned at zero from Wasp (ECIP-1131, see params.ChainConfig.IsEIP1559)
 //
 // A config with no ECIP keys behaves exactly like standard pre-merge ethash.
 package etc
@@ -86,7 +86,8 @@ func (e *ETCEngine) Author(header *types.Header) (common.Address, error) {
 
 // VerifyHeader checks whether a header conforms to the ETC consensus rules.
 // The key difference from ETH is that ETC's London fork (Mystique) does NOT
-// include EIP-1559, so BaseFee should be nil even after LondonBlock.
+// include EIP-1559, so BaseFee should be nil after LondonBlock until Wasp,
+// which pins it at zero (ECIP-1131).
 func (e *ETCEngine) VerifyHeader(chain consensus.ChainHeaderReader, header *types.Header) error {
 	// Short circuit if the header is known
 	number := header.Number.Uint64()
@@ -130,10 +131,8 @@ func (e *ETCEngine) verifyHeader(chain consensus.ChainHeaderReader, header, pare
 	if header.GasUsed > header.GasLimit {
 		return fmt.Errorf("invalid gasUsed: have %d, gasLimit %d", header.GasUsed, header.GasLimit)
 	}
-	// ETC-specific: London (Mystique) does NOT include EIP-1559
-	// BaseFee should always be nil for ETC chains
-	if header.BaseFee != nil {
-		return fmt.Errorf("invalid baseFee: ETC does not support EIP-1559, have %d, expected nil", header.BaseFee)
+	if err := verifyBaseFee(e.config, header); err != nil {
+		return err
 	}
 	// Verify gas limit follows the standard rules (no EIP-1559 gas elasticity)
 	if err := misc.VerifyGaslimit(parent.GasLimit, header.GasLimit); err != nil {
@@ -348,9 +347,8 @@ func (e *ETCEngine) verifyUncleHeader(chain consensus.ChainHeaderReader, header,
 	if header.GasUsed > header.GasLimit {
 		return fmt.Errorf("invalid gasUsed: have %d, gasLimit %d", header.GasUsed, header.GasLimit)
 	}
-	// ETC-specific: London (Mystique) does NOT include EIP-1559; BaseFee must be nil
-	if header.BaseFee != nil {
-		return fmt.Errorf("invalid baseFee: ETC does not support EIP-1559, have %d, expected nil", header.BaseFee)
+	if err := verifyBaseFee(e.config, header); err != nil {
+		return err
 	}
 	// Verify gas limit follows the standard rules
 	if err := misc.VerifyGaslimit(parent.GasLimit, header.GasLimit); err != nil {
@@ -404,6 +402,25 @@ func (e *ETCEngine) Seal(chain consensus.ChainHeaderReader, block *types.Block, 
 	return e.inner.Seal(chain, block, results, stop)
 }
 
+// verifyBaseFee checks the base fee of a header under the rules of its own
+// number: absent before EIP-1559 (Mystique has none), and pinned at zero from
+// Wasp on (ECIP-1131).
+func verifyBaseFee(config *params.ChainConfig, header *types.Header) error {
+	if !config.IsEIP1559(header.Number) {
+		if header.BaseFee != nil {
+			return fmt.Errorf("invalid baseFee: have %d, expected nil before EIP-1559", header.BaseFee)
+		}
+		return nil
+	}
+	if header.BaseFee == nil {
+		return errors.New("header is missing baseFee")
+	}
+	if header.BaseFee.Sign() != 0 {
+		return fmt.Errorf("invalid baseFee: have %d, want 0", header.BaseFee)
+	}
+	return nil
+}
+
 // SealHash returns the hash of a block prior to it being sealed.
 func (e *ETCEngine) SealHash(header *types.Header) common.Hash {
 	hasher := sha3.NewLegacyKeccak256()
@@ -423,7 +440,9 @@ func (e *ETCEngine) SealHash(header *types.Header) common.Hash {
 		header.Time,
 		header.Extra,
 	}
-	// ETC does not have BaseFee (no EIP-1559)
+	if header.BaseFee != nil {
+		enc = append(enc, header.BaseFee)
+	}
 	rlp.Encode(hasher, enc)
 	var hash common.Hash
 	hasher.Sum(hash[:0])
