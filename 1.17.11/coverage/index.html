@@ -19,7 +19,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -51,7 +51,7 @@
     
       <link rel="stylesheet" href="../stylesheets/etc.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -904,10 +904,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#core-evm-1517-documented" class="md-nav__link">
+  <a href="#core-evm-1921-documented" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core &amp; EVM — 15/17 documented
+        Core &amp; EVM — 19/21 documented
       
     </span>
   </a>
@@ -992,10 +992,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#build-meta-411-documented" class="md-nav__link">
+  <a href="#build-meta-612-documented" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Build &amp; Meta — 4/11 documented
+        Build &amp; Meta — 6/12 documented
       
     </span>
   </a>
@@ -1424,10 +1424,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#core-evm-1517-documented" class="md-nav__link">
+  <a href="#core-evm-1921-documented" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Core &amp; EVM — 15/17 documented
+        Core &amp; EVM — 19/21 documented
       
     </span>
   </a>
@@ -1512,10 +1512,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#build-meta-411-documented" class="md-nav__link">
+  <a href="#build-meta-612-documented" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Build &amp; Meta — 4/11 documented
+        Build &amp; Meta — 6/12 documented
       
     </span>
   </a>
@@ -1556,11 +1556,11 @@ against upstream, grouped by subsystem, so nothing the fork touched can hide.</p
 <tbody>
 <tr>
 <td>Files touched vs upstream</td>
-<td style="text-align: right;">191</td>
+<td style="text-align: right;">196</td>
 </tr>
 <tr>
 <td>Documented in the wiki</td>
-<td style="text-align: right;">144</td>
+<td style="text-align: right;">150</td>
 </tr>
 <tr>
 <td>Undocumented — production code</td>
@@ -1576,7 +1576,7 @@ against upstream, grouped by subsystem, so nothing the fork touched can hide.</p
 </tr>
 <tr>
 <td>Undocumented — CI/build</td>
-<td style="text-align: right;">8</td>
+<td style="text-align: right;">7</td>
 </tr>
 </tbody>
 </table>
@@ -1853,7 +1853,7 @@ the rest — the adapted count is a heuristic, shown separately so it isn't mist
 </tr>
 </tbody>
 </table>
-<h2 id="core-evm-1517-documented">Core &amp; EVM — 15/17 documented<a class="headerlink" href="#core-evm-1517-documented" title="Permanent link">&para;</a></h2>
+<h2 id="core-evm-1921-documented">Core &amp; EVM — 19/21 documented<a class="headerlink" href="#core-evm-1921-documented" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -1945,6 +1945,26 @@ the rest — the adapted count is a heuristic, shown separately so it isn't mist
 </tr>
 <tr>
 <td><code>core/vm/jump_table_export.go</code></td>
+<td>code</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td><code>tests/block_test_util.go</code></td>
+<td>code</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td><code>tests/spec_etc_test.go</code></td>
+<td>test</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td><code>tests/state_test_util.go</code></td>
+<td>code</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
+<td><code>tests/transaction_test_util.go</code></td>
 <td>code</td>
 <td style="text-align: center;">✅</td>
 </tr>
@@ -2649,7 +2669,7 @@ the rest — the adapted count is a heuristic, shown separately so it isn't mist
 </tr>
 </tbody>
 </table>
-<h2 id="build-meta-411-documented">Build &amp; Meta — 4/11 documented<a class="headerlink" href="#build-meta-411-documented" title="Permanent link">&para;</a></h2>
+<h2 id="build-meta-612-documented">Build &amp; Meta — 6/12 documented<a class="headerlink" href="#build-meta-612-documented" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -2695,9 +2715,14 @@ the rest — the adapted count is a heuristic, shown separately so it isn't mist
 <td style="text-align: center;">✅</td>
 </tr>
 <tr>
+<td><code>build/checksums.txt</code></td>
+<td>ci</td>
+<td style="text-align: center;">✅</td>
+</tr>
+<tr>
 <td><code>build/ci.go</code></td>
 <td>ci</td>
-<td style="text-align: center;">—</td>
+<td style="text-align: center;">✅</td>
 </tr>
 <tr>
 <td><code>go.mod</code></td>
