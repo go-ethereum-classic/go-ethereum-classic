@@ -5,10 +5,10 @@
 # https://github.com/ethereum/execution-specs/releases/download/tests%40v21.0.3
 46bd48fb71a23da084218fe856fe442ab0c8d00c85c1c1aead0d2a965804fd24  fixtures.tar.gz
 
-# version:etc-spec-tests tests@v0.1.0
+# version:etc-spec-tests tests-wasp@v0.1.0
 # https://github.com/classix-dev/ethereum-classic-execution-specs/releases
-# https://github.com/classix-dev/ethereum-classic-execution-specs/releases/download/tests%40v0.1.0
-a1189048c49694f1bb3def8d1ed480120068df7016714c1ea3fbafa09d81ab37  fixtures_etc.tar.gz
+# https://github.com/classix-dev/ethereum-classic-execution-specs/releases/download/tests-wasp%40v0.1.0
+f9f09fd5df0735736113e1c33f87a85eb5ce1a813b90b7e6fc5c5dbb5b48d0a4  fixtures_etc.tar.gz
 
 # version:golang 1.27.4
 # https://go.dev/dl/
