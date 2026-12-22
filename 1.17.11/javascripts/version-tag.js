@@ -1,5 +1,5 @@
 (function() {
-  var repo = "https://github.com/diega/go-ethereum-classic/releases/tag/";
+  var repo = "https://github.com/go-ethereum-classic/go-ethereum-classic/releases/tag/";
   setInterval(function() {
     var m = location.pathname.match(/\/(\d+\.\d+\.\d+)\//);
     if (m) {
