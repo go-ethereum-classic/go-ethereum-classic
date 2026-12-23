@@ -134,7 +134,7 @@ func (t *prestateTracer) OnOpcode(pc uint64, opcode byte, gas tracing.Gas, cost 
 		addr := common.Address(stackData[stackLen-1].Bytes20())
 		t.lookupAccount(addr)
 		if op == vm.SELFDESTRUCT {
-			if t.chainConfig.IsCancun(t.env.BlockNumber, t.env.Time) {
+			if t.chainConfig.IsCancun(t.env.BlockNumber, t.env.Time) || t.chainConfig.IsWasp(t.env.BlockNumber) {
 				// EIP-6780: only delete if created in same transaction
 				if t.created[caller] {
 					t.deleted[caller] = true
@@ -148,7 +148,7 @@ func (t *prestateTracer) OnOpcode(pc uint64, opcode byte, gas tracing.Gas, cost 
 		addr := common.Address(stackData[stackLen-2].Bytes20())
 		t.lookupAccount(addr)
 		// Lookup the delegation target
-		if t.chainConfig.IsPrague(t.env.BlockNumber, t.env.Time) {
+		if t.chainConfig.IsPrague(t.env.BlockNumber, t.env.Time) || t.chainConfig.IsWasp(t.env.BlockNumber) {
 			code := t.env.StateDB.GetCode(addr)
 			isBogota := t.chainConfig.IsBogota(t.env.BlockNumber, t.env.Time)
 			if target, ok := types.ParseDelegationForFork(code, isBogota); ok {
@@ -184,7 +184,7 @@ func (t *prestateTracer) OnTxStart(env *tracing.VMContext, tx *types.Transaction
 	} else {
 		t.to = *tx.To()
 		// Lookup the delegation target
-		if t.chainConfig.IsPrague(t.env.BlockNumber, t.env.Time) {
+		if t.chainConfig.IsPrague(t.env.BlockNumber, t.env.Time) || t.chainConfig.IsWasp(t.env.BlockNumber) {
 			code := t.env.StateDB.GetCode(t.to)
 			isBogota := t.chainConfig.IsBogota(t.env.BlockNumber, t.env.Time)
 			if target, ok := types.ParseDelegationForFork(code, isBogota); ok {
