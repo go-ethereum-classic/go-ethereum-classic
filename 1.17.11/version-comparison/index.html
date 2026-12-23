@@ -1526,8 +1526,8 @@
 <td><code>eth/downloader/downloader_pow.go</code></td>
 <td>📝</td>
 <td style="text-align: right;">+971 -0</td>
-<td style="text-align: right;">+1053 -0</td>
-<td>🐛 fix: Sparse seal checks and the uncertain header rollback (dde2da0ef~1); movePivotPoW, the stale pivot mover #33150 removed; powPivot instead of pivotLock (#35749), reset every cycle so a full sync after a snap sync does not move the old pivot; literal pre-purge text restored.</td>
+<td style="text-align: right;">+1078 -0</td>
+<td>🐛 fix: Sparse seal checks and the uncertain header rollback (dde2da0ef~1); movePivotPoW, the stale pivot mover #33150 removed; powPivot instead of pivotLock (#35749), reset every cycle so a full sync after a snap sync does not move the old pivot; literal pre-purge text restored. Chains of up to 64 blocks, which have no pivot, run a full sync instead of failing on a disabled trie database.</td>
 <td><a href="eth-downloader-downloader_pow-go/">view</a></td>
 </tr>
 <tr>
@@ -1976,8 +1976,8 @@
 <tr>
 <td><code>eth/downloader/downloader_etc_test.go</code></td>
 <td>NEW</td>
-<td style="text-align: right;">+578 -0</td>
-<td>🧪 test: LegacySync on upstream's tester over generated PoW chains: pre-purge canonical, forked, invalid header rollback and starvation tests (dde2da0ef~1), plus the pivot mover, stalling peers and a full sync after a snap sync.</td>
+<td style="text-align: right;">+794 -0</td>
+<td>🧪 test: LegacySync on upstream's tester over generated PoW chains: pre-purge canonical, forked, invalid header rollback and starvation tests (dde2da0ef~1), plus the pivot mover, stalling peers, a full sync after a snap sync and chains too short to have a pivot.</td>
 </tr>
 <tr>
 <td><code>eth/ethconfig/gen_config.go</code></td>

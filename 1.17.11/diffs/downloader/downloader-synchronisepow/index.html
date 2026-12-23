@@ -1251,7 +1251,7 @@
 <tr>
 <td>File</td>
 <td><code>eth/downloader/downloader.go</code></td>
-<td><a href="https://github.com/go-ethereum-classic/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/downloader/downloader_pow.go#L84-L149"><code>downloader_pow.go</code></a></td>
+<td><a href="https://github.com/go-ethereum-classic/go-ethereum-classic/blob/etc/v1.17.11-full-node/eth/downloader/downloader_pow.go#L84-L160"><code>downloader_pow.go</code></a></td>
 </tr>
 <tr>
 <td>Symbol</td>
@@ -1266,7 +1266,7 @@
 </tbody>
 </table>
 <blockquote>
-<p>Renamed from synchronise. Removed <code>beaconMode</code>/<code>beaconPing</code> params and <code>ttd</code> (not applicable to ETC perpetual PoW) and the <code>synchroniseMock</code> test hook. The sync modes are spelled <code>ethconfig.SnapSync</code> / <code>ethconfig.FullSync</code>, as everywhere in the PoW downloader: the package-level aliases are deprecated upstream.</p>
+<p>Renamed from synchronise. Removed <code>beaconMode</code>/<code>beaconPing</code> params and <code>ttd</code> (not applicable to ETC perpetual PoW) and the <code>synchroniseMock</code> test hook. The sync modes are spelled <code>ethconfig.SnapSync</code> / <code>ethconfig.FullSync</code>, as everywhere in the PoW downloader: the package-level aliases are deprecated upstream. The trie database is disabled in <code>syncWithPeer</code> instead of here. After a cycle that <code>syncWithPeer</code> switched to full sync, checks the peer's promised total difficulty, which <code>processHeadersPoW</code> only checks for snap sync: a peer that breaks it is dropped, and a chain that was empty goes back to genesis. A completed cycle turns snap sync off, as pre-purge <code>eth/sync.go</code> did.</p>
 </blockquote>
 <h3 id="3-way-merge-purge-getc-upstream">3-way merge — purge → getc ← upstream<a class="headerlink" href="#3-way-merge-purge-getc-upstream" title="Permanent link">&para;</a></h3>
 <div class="tw-legend"><span class="l-purge">pre-purge</span><span class="l-up">upstream</span><span class="l-com">common</span><span class="l-adapted">≈ adapted (origin inferred by similarity)</span><span class="l-fork">fork-only</span></div>
@@ -1285,23 +1285,6 @@
 <div class="common"><span class="mk"></span>    if d.notified.CompareAndSwap(false, true) {</div>
 <div class="common"><span class="mk"></span>        log.Info("Block synchronisation started")</div>
 <div class="common"><span class="mk"></span>    }</div>
-<div class="upstream"><span class="mk"><a class="src" href="https://github.com/ethereum/go-ethereum/blob/v1.17.11/eth/downloader/downloader.go#L412" title="origin line 412">↗</a></span>    if mode == ethconfig.SnapSync {</div>
-<div class="purge"><span class="mk"><a class="src" href="https://github.com/ethereum/go-ethereum/blob/2e8e35f2ada60e8e90aff8f6374ea7cd7da16116/eth/downloader/downloader.go#L391-L396" title="origin lines 391–396">↗</a></span>        // Snap sync will directly modify the persistent state, making the entire</div>
-<div class="purge"><span class="mk"></span>        // trie database unusable until the state is fully synced. To prevent any</div>
-<div class="purge"><span class="mk"></span>        // subsequent state reads, explicitly disable the trie database and state</div>
-<div class="purge"><span class="mk"></span>        // syncer is responsible to address and correct any state missing.</div>
-<div class="purge"><span class="mk"></span>        if d.blockchain.TrieDB().Scheme() == rawdb.PathScheme {</div>
-<div class="purge"><span class="mk"></span>            if err := d.blockchain.TrieDB().Disable(); err != nil {</div>
-<div class="common"><span class="mk"></span>                return err</div>
-<div class="common"><span class="mk"></span>            }</div>
-<div class="common"><span class="mk"></span>        }</div>
-<div class="purge"><span class="mk"><a class="src" href="https://github.com/ethereum/go-ethereum/blob/2e8e35f2ada60e8e90aff8f6374ea7cd7da16116/eth/downloader/downloader.go#L400-L406" title="origin lines 400–406">↗</a></span>        // Snap sync uses the snapshot namespace to store potentially flaky data until</div>
-<div class="purge"><span class="mk"></span>        // sync completely heals and finishes. Pause snapshot maintenance in the mean-</div>
-<div class="purge"><span class="mk"></span>        // time to prevent access.</div>
-<div class="purge"><span class="mk"></span>        if snapshots := d.blockchain.Snapshots(); snapshots != nil { // Only nil in tests</div>
-<div class="purge"><span class="mk"></span>            snapshots.Disable()</div>
-<div class="purge"><span class="mk"></span>        }</div>
-<div class="purge"><span class="mk"></span>    }</div>
 <div class="common"><span class="mk"></span>    // Reset the queue, peer set and wake channels to clean any internal leftover state</div>
 <div class="common"><span class="mk"></span>    d.queue.Reset(blockCacheMaxItems, blockCacheInitialItems)</div>
 <div class="common"><span class="mk"></span>    d.peers.Reset()</div>
@@ -1335,12 +1318,40 @@
 <div class="purge"><span class="mk"><a class="src" href="https://github.com/ethereum/go-ethereum/blob/2e8e35f2ada60e8e90aff8f6374ea7cd7da16116/eth/downloader/downloader.go#L439-L440" title="origin lines 439–440">↗</a></span>    if p == nil {</div>
 <div class="purge"><span class="mk"></span>        return errUnknownPeer</div>
 <div class="common"><span class="mk"></span>    }</div>
-<div class="purge adapted"><span class="mk"><a class="src approx" href="https://github.com/ethereum/go-ethereum/blob/2e8e35f2ada60e8e90aff8f6374ea7cd7da16116/eth/downloader/downloader.go#L446" title="closest match — origin line 446 (inferred by similarity, not exact)">≈</a></span>    return d.syncWithPeer(p, hash, td)</div>
-<div class="purge"><span class="mk"><a class="src" href="https://github.com/ethereum/go-ethereum/blob/2e8e35f2ada60e8e90aff8f6374ea7cd7da16116/eth/downloader/downloader.go#L447" title="origin line 447">↗</a></span>}</div>
+<div class="fork"><span class="mk"></span>    local := d.blockchain.CurrentBlock()</div>
+<div class="purge adapted"><span class="mk"><a class="src approx" href="https://github.com/ethereum/go-ethereum/blob/2e8e35f2ada60e8e90aff8f6374ea7cd7da16116/eth/downloader/downloader.go#L446" title="closest match — origin line 446 (inferred by similarity, not exact)">≈</a></span>    err := d.syncWithPeer(p, hash, td)</div>
+<div class="blank"><span class="mk"></span> </div>
+<div class="fork"><span class="mk"></span>    // A cycle switched to full sync skips the snap sync check of the peer's</div>
+<div class="fork"><span class="mk"></span>    // promised total difficulty in processHeadersPoW, and its rollback. Blocks</div>
+<div class="fork"><span class="mk"></span>    // left on an empty chain by a peer breaking its promise would end the snap</div>
+<div class="fork"><span class="mk"></span>    // sync on the next start.</div>
+<div class="fork"><span class="mk"></span>    if mode == ethconfig.SnapSync &amp;&amp; d.getMode() == ethconfig.FullSync {</div>
+<div class="fork"><span class="mk"></span>        if head := d.blockchain.CurrentBlock(); td.Cmp(d.blockchain.GetTd(head.Hash(), head.Number.Uint64())) &gt; 0 {</div>
+<div class="fork"><span class="mk"></span>            if local.Number.Sign() == 0 &amp;&amp; head.Number.Sign() != 0 {</div>
+<div class="fork"><span class="mk"></span>                if rerr := d.blockchain.SetHead(0); rerr != nil {</div>
+<div class="fork"><span class="mk"></span>                    log.Error("Failed to roll back chain segment", "head", 0, "err", rerr)</div>
+<div class="purge"><span class="mk"><a class="src" href="https://github.com/ethereum/go-ethereum/blob/2e8e35f2ada60e8e90aff8f6374ea7cd7da16116/eth/downloader/downloader.go#L442" title="origin line 442">↗</a></span>                }</div>
+<div class="purge"><span class="mk"><a class="src" href="https://github.com/ethereum/go-ethereum/blob/2e8e35f2ada60e8e90aff8f6374ea7cd7da16116/eth/downloader/downloader.go#L445" title="origin line 445">↗</a></span>            }</div>
+<div class="purge adapted"><span class="mk"><a class="src approx" href="https://github.com/ethereum/go-ethereum/blob/2e8e35f2ada60e8e90aff8f6374ea7cd7da16116/eth/downloader/downloader.go#L367" title="closest match — origin line 367 (inferred by similarity, not exact)">≈</a></span>            if err == nil {</div>
+<div class="fork"><span class="mk"></span>                err = errStallingPeer</div>
+<div class="purge"><span class="mk"><a class="src" href="https://github.com/ethereum/go-ethereum/blob/2e8e35f2ada60e8e90aff8f6374ea7cd7da16116/eth/downloader/downloader.go#L447" title="origin line 447">↗</a></span>            }</div>
+<div class="fork"><span class="mk"></span>        }</div>
+<div class="fork"><span class="mk"></span>    }</div>
+<div class="purge adapted"><span class="mk"><a class="src approx" href="https://github.com/ethereum/go-ethereum/blob/2e8e35f2ada60e8e90aff8f6374ea7cd7da16116/eth/downloader/downloader.go#L367" title="closest match — origin line 367 (inferred by similarity, not exact)">≈</a></span>    if err != nil {</div>
+<div class="purge adapted"><span class="mk"><a class="src approx" href="https://github.com/ethereum/go-ethereum/blob/2e8e35f2ada60e8e90aff8f6374ea7cd7da16116/eth/downloader/downloader.go#L397" title="closest match — origin line 397 (inferred by similarity, not exact)">≈</a></span>        return err</div>
+<div class="fork"><span class="mk"></span>    }</div>
+<div class="fork"><span class="mk"></span>    // The snap-sync mode is usually already disabled right after the pivot</div>
+<div class="fork"><span class="mk"></span>    // commitment; this is the fallback for the cycles terminating without</div>
+<div class="fork"><span class="mk"></span>    // a pivot block (e.g. a short chain fully imported from genesis).</div>
+<div class="fork"><span class="mk"></span>    if mode == ethconfig.SnapSync &amp;&amp; d.moder.disableSnap() {</div>
+<div class="upstream adapted"><span class="mk"><a class="src approx" href="https://github.com/ethereum/go-ethereum/blob/v1.17.11/eth/downloader/downloader.go#L405" title="closest match — origin line 405 (inferred by similarity, not exact)">≈</a></span>        log.Info("Disabled snap-sync after the initial sync cycle")</div>
+<div class="fork"><span class="mk"></span>    }</div>
+<div class="fork"><span class="mk"></span>    return nil</div>
+<div class="fork"><span class="mk"></span>}</div>
 </div></div>
 
 <details>
-<summary>core-geth validation — +5 -35</summary>
+<summary>core-geth validation — +30 -49</summary>
 
 | | |
 |---|---|
@@ -1379,52 +1390,93 @@
 <a id="__codelineno-0-29" name="__codelineno-0-29" href="#__codelineno-0-29"></a><span class="w"> </span>   // Make sure only one goroutine is ever allowed past this point at once
 <a id="__codelineno-0-30" name="__codelineno-0-30" href="#__codelineno-0-30"></a><span class="w"> </span>   if !d.synchronising.CompareAndSwap(false, true) {
 <a id="__codelineno-0-31" name="__codelineno-0-31" href="#__codelineno-0-31"></a><span class="w"> </span>       return errBusy
-<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="gu">@@ -31,7 +12,7 @@</span>
+<a id="__codelineno-0-32" name="__codelineno-0-32" href="#__codelineno-0-32"></a><span class="gu">@@ -31,23 +12,6 @@</span>
 <a id="__codelineno-0-33" name="__codelineno-0-33" href="#__codelineno-0-33"></a><span class="w"> </span>   if d.notified.CompareAndSwap(false, true) {
 <a id="__codelineno-0-34" name="__codelineno-0-34" href="#__codelineno-0-34"></a><span class="w"> </span>       log.Info("Block synchronisation started")
 <a id="__codelineno-0-35" name="__codelineno-0-35" href="#__codelineno-0-35"></a><span class="w"> </span>   }
 <a id="__codelineno-0-36" name="__codelineno-0-36" href="#__codelineno-0-36"></a><span class="gd">-   if mode == SnapSync {</span>
-<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="gi">+   if mode == ethconfig.SnapSync {</span>
-<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="w"> </span>       // Snap sync will directly modify the persistent state, making the entire
-<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="w"> </span>       // trie database unusable until the state is fully synced. To prevent any
-<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="w"> </span>       // subsequent state reads, explicitly disable the trie database and state
-<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="gu">@@ -58,10 +39,6 @@</span>
-<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="w"> </span>       default:
-<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="w"> </span>       }
-<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="w"> </span>   }
-<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="gd">-   select {</span>
-<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="gd">-   case &lt;-d.totalDiffCh:</span>
-<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="gd">-   default:</span>
-<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a><span class="gd">-   }</span>
-<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="w"> </span>   for empty := false; !empty; {
-<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="w"> </span>       select {
-<a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a><span class="w"> </span>       case &lt;-d.headerProcCh:
-<a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a><span class="gu">@@ -73,7 +50,6 @@</span>
-<a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a><span class="w"> </span>   d.cancelLock.Lock()
-<a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a><span class="w"> </span>   d.cancelCh = make(chan struct{})
-<a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a><span class="w"> </span>   d.cancelPeer = id
-<a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a><span class="gd">-   d.td = td</span>
-<a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a><span class="w"> </span>   d.cancelLock.Unlock()
-<a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a>
-<a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a><span class="w"> </span>   defer d.Cancel() // No matter what, we can't leave the cancel channel open
-<a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a><span class="gu">@@ -82,15 +58,9 @@</span>
-<a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a><span class="w"> </span>   d.mode.Store(uint32(mode))
-<a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a>
-<a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a><span class="w"> </span>   // Retrieve the origin peer and initiate the downloading process
-<a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a><span class="gd">-   var p *peerConnection</span>
-<a id="__codelineno-0-65" name="__codelineno-0-65" href="#__codelineno-0-65"></a><span class="gd">-   if !beaconMode { // Beacon mode doesn't need a peer to sync from</span>
-<a id="__codelineno-0-66" name="__codelineno-0-66" href="#__codelineno-0-66"></a><span class="gd">-       p = d.peers.Peer(id)</span>
-<a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a><span class="gi">+   p := d.peers.Peer(id)</span>
-<a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a><span class="w"> </span>       if p == nil {
-<a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a><span class="w"> </span>           return errUnknownPeer
-<a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a><span class="w"> </span>       }
-<a id="__codelineno-0-71" name="__codelineno-0-71" href="#__codelineno-0-71"></a><span class="gd">-   }</span>
-<a id="__codelineno-0-72" name="__codelineno-0-72" href="#__codelineno-0-72"></a><span class="gd">-   if beaconPing != nil {</span>
-<a id="__codelineno-0-73" name="__codelineno-0-73" href="#__codelineno-0-73"></a><span class="gd">-       close(beaconPing)</span>
-<a id="__codelineno-0-74" name="__codelineno-0-74" href="#__codelineno-0-74"></a><span class="gd">-   }</span>
-<a id="__codelineno-0-75" name="__codelineno-0-75" href="#__codelineno-0-75"></a><span class="gd">-   return d.syncWithPeer(p, hash, td, ttd, beaconMode)</span>
-<a id="__codelineno-0-76" name="__codelineno-0-76" href="#__codelineno-0-76"></a><span class="gi">+   return d.syncWithPeer(p, hash, td)</span>
-<a id="__codelineno-0-77" name="__codelineno-0-77" href="#__codelineno-0-77"></a><span class="w"> </span>}
+<a id="__codelineno-0-37" name="__codelineno-0-37" href="#__codelineno-0-37"></a><span class="gd">-       // Snap sync will directly modify the persistent state, making the entire</span>
+<a id="__codelineno-0-38" name="__codelineno-0-38" href="#__codelineno-0-38"></a><span class="gd">-       // trie database unusable until the state is fully synced. To prevent any</span>
+<a id="__codelineno-0-39" name="__codelineno-0-39" href="#__codelineno-0-39"></a><span class="gd">-       // subsequent state reads, explicitly disable the trie database and state</span>
+<a id="__codelineno-0-40" name="__codelineno-0-40" href="#__codelineno-0-40"></a><span class="gd">-       // syncer is responsible to address and correct any state missing.</span>
+<a id="__codelineno-0-41" name="__codelineno-0-41" href="#__codelineno-0-41"></a><span class="gd">-       if d.blockchain.TrieDB().Scheme() == rawdb.PathScheme {</span>
+<a id="__codelineno-0-42" name="__codelineno-0-42" href="#__codelineno-0-42"></a><span class="gd">-           if err := d.blockchain.TrieDB().Disable(); err != nil {</span>
+<a id="__codelineno-0-43" name="__codelineno-0-43" href="#__codelineno-0-43"></a><span class="gd">-               return err</span>
+<a id="__codelineno-0-44" name="__codelineno-0-44" href="#__codelineno-0-44"></a><span class="gd">-           }</span>
+<a id="__codelineno-0-45" name="__codelineno-0-45" href="#__codelineno-0-45"></a><span class="gd">-       }</span>
+<a id="__codelineno-0-46" name="__codelineno-0-46" href="#__codelineno-0-46"></a><span class="gd">-       // Snap sync uses the snapshot namespace to store potentially flaky data until</span>
+<a id="__codelineno-0-47" name="__codelineno-0-47" href="#__codelineno-0-47"></a><span class="gd">-       // sync completely heals and finishes. Pause snapshot maintenance in the mean-</span>
+<a id="__codelineno-0-48" name="__codelineno-0-48" href="#__codelineno-0-48"></a><span class="gd">-       // time to prevent access.</span>
+<a id="__codelineno-0-49" name="__codelineno-0-49" href="#__codelineno-0-49"></a><span class="gd">-       if snapshots := d.blockchain.Snapshots(); snapshots != nil { // Only nil in tests</span>
+<a id="__codelineno-0-50" name="__codelineno-0-50" href="#__codelineno-0-50"></a><span class="gd">-           snapshots.Disable()</span>
+<a id="__codelineno-0-51" name="__codelineno-0-51" href="#__codelineno-0-51"></a><span class="gd">-       }</span>
+<a id="__codelineno-0-52" name="__codelineno-0-52" href="#__codelineno-0-52"></a><span class="gd">-   }</span>
+<a id="__codelineno-0-53" name="__codelineno-0-53" href="#__codelineno-0-53"></a><span class="w"> </span>   // Reset the queue, peer set and wake channels to clean any internal leftover state
+<a id="__codelineno-0-54" name="__codelineno-0-54" href="#__codelineno-0-54"></a><span class="w"> </span>   d.queue.Reset(blockCacheMaxItems, blockCacheInitialItems)
+<a id="__codelineno-0-55" name="__codelineno-0-55" href="#__codelineno-0-55"></a><span class="w"> </span>   d.peers.Reset()
+<a id="__codelineno-0-56" name="__codelineno-0-56" href="#__codelineno-0-56"></a><span class="gu">@@ -58,10 +22,6 @@</span>
+<a id="__codelineno-0-57" name="__codelineno-0-57" href="#__codelineno-0-57"></a><span class="w"> </span>       default:
+<a id="__codelineno-0-58" name="__codelineno-0-58" href="#__codelineno-0-58"></a><span class="w"> </span>       }
+<a id="__codelineno-0-59" name="__codelineno-0-59" href="#__codelineno-0-59"></a><span class="w"> </span>   }
+<a id="__codelineno-0-60" name="__codelineno-0-60" href="#__codelineno-0-60"></a><span class="gd">-   select {</span>
+<a id="__codelineno-0-61" name="__codelineno-0-61" href="#__codelineno-0-61"></a><span class="gd">-   case &lt;-d.totalDiffCh:</span>
+<a id="__codelineno-0-62" name="__codelineno-0-62" href="#__codelineno-0-62"></a><span class="gd">-   default:</span>
+<a id="__codelineno-0-63" name="__codelineno-0-63" href="#__codelineno-0-63"></a><span class="gd">-   }</span>
+<a id="__codelineno-0-64" name="__codelineno-0-64" href="#__codelineno-0-64"></a><span class="w"> </span>   for empty := false; !empty; {
+<a id="__codelineno-0-65" name="__codelineno-0-65" href="#__codelineno-0-65"></a><span class="w"> </span>       select {
+<a id="__codelineno-0-66" name="__codelineno-0-66" href="#__codelineno-0-66"></a><span class="w"> </span>       case &lt;-d.headerProcCh:
+<a id="__codelineno-0-67" name="__codelineno-0-67" href="#__codelineno-0-67"></a><span class="gu">@@ -73,7 +33,6 @@</span>
+<a id="__codelineno-0-68" name="__codelineno-0-68" href="#__codelineno-0-68"></a><span class="w"> </span>   d.cancelLock.Lock()
+<a id="__codelineno-0-69" name="__codelineno-0-69" href="#__codelineno-0-69"></a><span class="w"> </span>   d.cancelCh = make(chan struct{})
+<a id="__codelineno-0-70" name="__codelineno-0-70" href="#__codelineno-0-70"></a><span class="w"> </span>   d.cancelPeer = id
+<a id="__codelineno-0-71" name="__codelineno-0-71" href="#__codelineno-0-71"></a><span class="gd">-   d.td = td</span>
+<a id="__codelineno-0-72" name="__codelineno-0-72" href="#__codelineno-0-72"></a><span class="w"> </span>   d.cancelLock.Unlock()
+<a id="__codelineno-0-73" name="__codelineno-0-73" href="#__codelineno-0-73"></a>
+<a id="__codelineno-0-74" name="__codelineno-0-74" href="#__codelineno-0-74"></a><span class="w"> </span>   defer d.Cancel() // No matter what, we can't leave the cancel channel open
+<a id="__codelineno-0-75" name="__codelineno-0-75" href="#__codelineno-0-75"></a><span class="gu">@@ -82,15 +41,37 @@</span>
+<a id="__codelineno-0-76" name="__codelineno-0-76" href="#__codelineno-0-76"></a><span class="w"> </span>   d.mode.Store(uint32(mode))
+<a id="__codelineno-0-77" name="__codelineno-0-77" href="#__codelineno-0-77"></a>
+<a id="__codelineno-0-78" name="__codelineno-0-78" href="#__codelineno-0-78"></a><span class="w"> </span>   // Retrieve the origin peer and initiate the downloading process
+<a id="__codelineno-0-79" name="__codelineno-0-79" href="#__codelineno-0-79"></a><span class="gd">-   var p *peerConnection</span>
+<a id="__codelineno-0-80" name="__codelineno-0-80" href="#__codelineno-0-80"></a><span class="gd">-   if !beaconMode { // Beacon mode doesn't need a peer to sync from</span>
+<a id="__codelineno-0-81" name="__codelineno-0-81" href="#__codelineno-0-81"></a><span class="gd">-       p = d.peers.Peer(id)</span>
+<a id="__codelineno-0-82" name="__codelineno-0-82" href="#__codelineno-0-82"></a><span class="gi">+   p := d.peers.Peer(id)</span>
+<a id="__codelineno-0-83" name="__codelineno-0-83" href="#__codelineno-0-83"></a><span class="w"> </span>       if p == nil {
+<a id="__codelineno-0-84" name="__codelineno-0-84" href="#__codelineno-0-84"></a><span class="w"> </span>           return errUnknownPeer
+<a id="__codelineno-0-85" name="__codelineno-0-85" href="#__codelineno-0-85"></a><span class="w"> </span>       }
+<a id="__codelineno-0-86" name="__codelineno-0-86" href="#__codelineno-0-86"></a><span class="gi">+   local := d.blockchain.CurrentBlock()</span>
+<a id="__codelineno-0-87" name="__codelineno-0-87" href="#__codelineno-0-87"></a><span class="gi">+   err := d.syncWithPeer(p, hash, td)</span>
+<a id="__codelineno-0-88" name="__codelineno-0-88" href="#__codelineno-0-88"></a><span class="gi">+</span>
+<a id="__codelineno-0-89" name="__codelineno-0-89" href="#__codelineno-0-89"></a><span class="gi">+   // A cycle switched to full sync skips the snap sync check of the peer's</span>
+<a id="__codelineno-0-90" name="__codelineno-0-90" href="#__codelineno-0-90"></a><span class="gi">+   // promised total difficulty in processHeadersPoW, and its rollback. Blocks</span>
+<a id="__codelineno-0-91" name="__codelineno-0-91" href="#__codelineno-0-91"></a><span class="gi">+   // left on an empty chain by a peer breaking its promise would end the snap</span>
+<a id="__codelineno-0-92" name="__codelineno-0-92" href="#__codelineno-0-92"></a><span class="gi">+   // sync on the next start.</span>
+<a id="__codelineno-0-93" name="__codelineno-0-93" href="#__codelineno-0-93"></a><span class="gi">+   if mode == ethconfig.SnapSync &amp;&amp; d.getMode() == ethconfig.FullSync {</span>
+<a id="__codelineno-0-94" name="__codelineno-0-94" href="#__codelineno-0-94"></a><span class="gi">+       if head := d.blockchain.CurrentBlock(); td.Cmp(d.blockchain.GetTd(head.Hash(), head.Number.Uint64())) &gt; 0 {</span>
+<a id="__codelineno-0-95" name="__codelineno-0-95" href="#__codelineno-0-95"></a><span class="gi">+           if local.Number.Sign() == 0 &amp;&amp; head.Number.Sign() != 0 {</span>
+<a id="__codelineno-0-96" name="__codelineno-0-96" href="#__codelineno-0-96"></a><span class="gi">+               if rerr := d.blockchain.SetHead(0); rerr != nil {</span>
+<a id="__codelineno-0-97" name="__codelineno-0-97" href="#__codelineno-0-97"></a><span class="gi">+                   log.Error("Failed to roll back chain segment", "head", 0, "err", rerr)</span>
+<a id="__codelineno-0-98" name="__codelineno-0-98" href="#__codelineno-0-98"></a><span class="gi">+               }</span>
+<a id="__codelineno-0-99" name="__codelineno-0-99" href="#__codelineno-0-99"></a><span class="gi">+           }</span>
+<a id="__codelineno-0-100" name="__codelineno-0-100" href="#__codelineno-0-100"></a><span class="gi">+           if err == nil {</span>
+<a id="__codelineno-0-101" name="__codelineno-0-101" href="#__codelineno-0-101"></a><span class="gi">+               err = errStallingPeer</span>
+<a id="__codelineno-0-102" name="__codelineno-0-102" href="#__codelineno-0-102"></a><span class="gi">+           }</span>
+<a id="__codelineno-0-103" name="__codelineno-0-103" href="#__codelineno-0-103"></a><span class="gi">+       }</span>
+<a id="__codelineno-0-104" name="__codelineno-0-104" href="#__codelineno-0-104"></a><span class="gi">+   }</span>
+<a id="__codelineno-0-105" name="__codelineno-0-105" href="#__codelineno-0-105"></a><span class="gi">+   if err != nil {</span>
+<a id="__codelineno-0-106" name="__codelineno-0-106" href="#__codelineno-0-106"></a><span class="gi">+       return err</span>
+<a id="__codelineno-0-107" name="__codelineno-0-107" href="#__codelineno-0-107"></a><span class="w"> </span>   }
+<a id="__codelineno-0-108" name="__codelineno-0-108" href="#__codelineno-0-108"></a><span class="gd">-   if beaconPing != nil {</span>
+<a id="__codelineno-0-109" name="__codelineno-0-109" href="#__codelineno-0-109"></a><span class="gd">-       close(beaconPing)</span>
+<a id="__codelineno-0-110" name="__codelineno-0-110" href="#__codelineno-0-110"></a><span class="gi">+   // The snap-sync mode is usually already disabled right after the pivot</span>
+<a id="__codelineno-0-111" name="__codelineno-0-111" href="#__codelineno-0-111"></a><span class="gi">+   // commitment; this is the fallback for the cycles terminating without</span>
+<a id="__codelineno-0-112" name="__codelineno-0-112" href="#__codelineno-0-112"></a><span class="gi">+   // a pivot block (e.g. a short chain fully imported from genesis).</span>
+<a id="__codelineno-0-113" name="__codelineno-0-113" href="#__codelineno-0-113"></a><span class="gi">+   if mode == ethconfig.SnapSync &amp;&amp; d.moder.disableSnap() {</span>
+<a id="__codelineno-0-114" name="__codelineno-0-114" href="#__codelineno-0-114"></a><span class="gi">+       log.Info("Disabled snap-sync after the initial sync cycle")</span>
+<a id="__codelineno-0-115" name="__codelineno-0-115" href="#__codelineno-0-115"></a><span class="w"> </span>   }
+<a id="__codelineno-0-116" name="__codelineno-0-116" href="#__codelineno-0-116"></a><span class="gd">-   return d.syncWithPeer(p, hash, td, ttd, beaconMode)</span>
+<a id="__codelineno-0-117" name="__codelineno-0-117" href="#__codelineno-0-117"></a><span class="gi">+   return nil</span>
+<a id="__codelineno-0-118" name="__codelineno-0-118" href="#__codelineno-0-118"></a><span class="w"> </span>}
 </code></pre></div>
 
 </details>
