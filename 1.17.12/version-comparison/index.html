@@ -1384,11 +1384,11 @@
 </tr>
 <tr>
 <td>Identical patches</td>
-<td style="text-align: right;">145</td>
+<td style="text-align: right;">143</td>
 </tr>
 <tr>
 <td>Changed patches</td>
-<td style="text-align: right;">49</td>
+<td style="text-align: right;">51</td>
 </tr>
 <tr>
 <td>… of which only context or line positions</td>
@@ -1425,6 +1425,22 @@
 <td style="text-align: right;">+427 -0</td>
 <td>🔼 upstream: The state mock follows upstream's StateDB interface (EIP-7851 pending delegations).</td>
 <td><a href="consensus-ethash-consensus_etc_test-go/">view</a></td>
+</tr>
+<tr>
+<td><code>eth/ethconfig/config_etc_test.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+114 -0</td>
+<td style="text-align: right;">+122 -0</td>
+<td>🧪 test: Pins the default block gas limit to 30M.</td>
+<td><a href="eth-ethconfig-config_etc_test-go/">view</a></td>
+</tr>
+<tr>
+<td><code>eth/ethconfig/config_pow.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+59 -0</td>
+<td style="text-align: right;">+62 -0</td>
+<td>🔄 restored: Miners target a block gas limit of 30M by default, as core-geth's general default; upstream's is 60M.</td>
+<td><a href="eth-ethconfig-config_pow-go/">view</a></td>
 </tr>
 </tbody>
 </table>
@@ -1589,7 +1605,7 @@
 </details>
 
 <details>
-<summary>145 identical patches</summary>
+<summary>143 identical patches</summary>
 <ul>
 <li><code>.gitignore</code></li>
 <li><code>build/ci.go</code></li>
@@ -1679,8 +1695,6 @@
 <li><code>eth/downloader/queue.go</code></li>
 <li><code>eth/downloader/queue_pow.go</code></li>
 <li><code>eth/ethconfig/config.go</code></li>
-<li><code>eth/ethconfig/config_etc_test.go</code></li>
-<li><code>eth/ethconfig/config_pow.go</code></li>
 <li><code>eth/ethconfig/gen_config.go</code></li>
 <li><code>eth/fetcher/block_fetcher_pow.go</code></li>
 <li><code>eth/fetcher/block_fetcher_pow_test.go</code></li>

@@ -1251,7 +1251,7 @@
 <tr>
 <td>File</td>
 <td><code>eth/ethconfig/config.go</code></td>
-<td><a href="https://github.com/go-ethereum-classic/go-ethereum-classic/blob/etc/v1.17.12-full-node/eth/ethconfig/config_pow.go#L28-L59"><code>config_pow.go</code></a></td>
+<td><a href="https://github.com/go-ethereum-classic/go-ethereum-classic/blob/etc/v1.17.12-full-node/eth/ethconfig/config_pow.go#L28-L62"><code>config_pow.go</code></a></td>
 </tr>
 <tr>
 <td>Symbol</td>
@@ -1266,7 +1266,7 @@
 </tbody>
 </table>
 <blockquote>
-<p>Restores ethash defaults (CacheDir, CachesInMem, DatasetsOnDisk, etc.) and platform-specific DatasetDir paths removed in purge3. Moved to config_pow.go to keep config.go identical to upstream.</p>
+<p>Restores ethash defaults (CacheDir, CachesInMem, DatasetsOnDisk, etc.) and platform-specific DatasetDir paths removed in purge3. Moved to config_pow.go to keep config.go identical to upstream. Also sets the default block gas limit miners target to 30M, core-geth's general default (upstream's is 60M). core-geth lowers it to 8M under --classic and --mordor; getc uses 30M on every network.</p>
 </blockquote>
 <h3 id="3-way-merge-purge-getc-upstream">3-way merge — purge → getc ← upstream<a class="headerlink" href="#3-way-merge-purge-getc-upstream" title="Permanent link">&para;</a></h3>
 <div class="tw-legend"><span class="l-purge">pre-purge</span><span class="l-fork">fork-only</span></div>
@@ -1282,6 +1282,9 @@
 <div class="fork"><span class="mk"></span>        DatasetsOnDisk:   2,</div>
 <div class="fork"><span class="mk"></span>        DatasetsLockMmap: false,</div>
 <div class="fork"><span class="mk"></span>    }</div>
+<div class="blank"><span class="mk"></span> </div>
+<div class="fork"><span class="mk"></span>    // Target block gas limit, as in core-geth. Upstream's default is 60M.</div>
+<div class="fork"><span class="mk"></span>    Defaults.Miner.GasCeil = 30_000_000</div>
 <div class="blank"><span class="mk"></span> </div>
 <div class="fork"><span class="mk"></span>    // Set platform-specific DAG directory.</div>
 <div class="purge"><span class="mk"><a class="src" href="https://github.com/ethereum/go-ethereum/blob/ac3418def67355041bdb6fad901899e13feb33a0/eth/ethconfig/config.go#L96-L114" title="origin lines 96–114">↗</a></span>    home := os.Getenv("HOME")</div>
@@ -1306,7 +1309,7 @@
 </div></div>
 
 <details>
-<summary>core-geth validation — +12 -0</summary>
+<summary>core-geth validation — +15 -0</summary>
 
 | | |
 |---|---|
@@ -1316,7 +1319,7 @@
 
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="gd">--- a/core-geth/eth/ethconfig/config.go</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="gi">+++ b/etc/eth/ethconfig/config_pow.go</span>
-<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gu">@@ -1,4 +1,16 @@</span>
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="gu">@@ -1,4 +1,19 @@</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="w"> </span>func init() {
 <a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="gi">+   // Set ethash defaults (removed in upstream after PoW deprecation).</span>
 <a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="gi">+   Defaults.Ethash = ethash.Config{</span>
@@ -1329,10 +1332,13 @@
 <a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="gi">+       DatasetsLockMmap: false,</span>
 <a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="gi">+   }</span>
 <a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="gi">+</span>
-<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="gi">+   // Set platform-specific DAG directory.</span>
-<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w"> </span>   home := os.Getenv("HOME")
-<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="w"> </span>   if home == "" {
-<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="w"> </span>       if user, err := user.Current(); err == nil {
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="gi">+   // Target block gas limit, as in core-geth. Upstream's default is 60M.</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="gi">+   Defaults.Miner.GasCeil = 30_000_000</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="gi">+</span>
+<a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a><span class="gi">+   // Set platform-specific DAG directory.</span>
+<a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="w"> </span>   home := os.Getenv("HOME")
+<a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="w"> </span>   if home == "" {
+<a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a><span class="w"> </span>       if user, err := user.Current(); err == nil {
 </code></pre></div>
 
 </details>
