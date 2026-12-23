@@ -1266,7 +1266,7 @@
 </tbody>
 </table>
 <blockquote>
-<p>Restores ethash defaults (CacheDir, CachesInMem, DatasetsOnDisk, etc.) and platform-specific DatasetDir paths removed in purge3. Moved to config_pow.go to keep config.go identical to upstream. Also sets the default block gas limit miners target to 30M, core-geth's general default (upstream's is 60M). core-geth lowers it to 8M under --classic and --mordor; getc uses 30M on every network.</p>
+<p>Restores ethash defaults (CacheDir, CachesInMem, DatasetsOnDisk, etc.) and platform-specific DatasetDir paths removed in purge3. Moved to config_pow.go to keep config.go identical to upstream. Also sets the default block gas limit miners target to 30M, core-geth's general default (upstream's is 60M); setMinerETC lowers it to 8M under --classic and --mordor, as core-geth does.</p>
 </blockquote>
 <h3 id="3-way-merge-purge-getc-upstream">3-way merge — purge → getc ← upstream<a class="headerlink" href="#3-way-merge-purge-getc-upstream" title="Permanent link">&para;</a></h3>
 <div class="tw-legend"><span class="l-purge">pre-purge</span><span class="l-fork">fork-only</span></div>

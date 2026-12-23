@@ -1384,11 +1384,11 @@
 </tr>
 <tr>
 <td>Identical patches</td>
-<td style="text-align: right;">143</td>
+<td style="text-align: right;">142</td>
 </tr>
 <tr>
 <td>Changed patches</td>
-<td style="text-align: right;">51</td>
+<td style="text-align: right;">52</td>
 </tr>
 <tr>
 <td>… of which only context or line positions</td>
@@ -1400,7 +1400,7 @@
 </tr>
 <tr>
 <td>Only in v1.17.12</td>
-<td style="text-align: right;">4</td>
+<td style="text-align: right;">5</td>
 </tr>
 </tbody>
 </table>
@@ -1419,11 +1419,19 @@
 </thead>
 <tbody>
 <tr>
+<td><code>cmd/utils/flags_etc.go</code></td>
+<td>📝</td>
+<td style="text-align: right;">+243 -0</td>
+<td style="text-align: right;">+249 -0</td>
+<td>🔄 restored: Miners target a block gas limit of 8M under --classic and --mordor unless --miner.gaslimit is set, byte-for-byte from core-geth's setMiner.</td>
+<td><a href="cmd-utils-flags_etc-go/">view</a></td>
+</tr>
+<tr>
 <td><code>consensus/ethash/consensus_etc_test.go</code></td>
 <td>📝</td>
 <td style="text-align: right;">+424 -0</td>
 <td style="text-align: right;">+427 -0</td>
-<td>🔼 upstream: The state mock follows upstream's StateDB interface (EIP-7851 pending delegations).</td>
+<td>🔼 upstream: The state mock follows upstream's StateDB interface.</td>
 <td><a href="consensus-ethash-consensus_etc_test-go/">view</a></td>
 </tr>
 <tr>
@@ -1470,7 +1478,7 @@
 <td>📝</td>
 <td style="text-align: right;">+0 -18</td>
 <td style="text-align: right;">+2 -0</td>
-<td>🧹 cleanup: Skips upstream's Amsterdam window check instead of removing it.</td>
+<td>🧹 cleanup: Skips the block access list check, which does not apply to the PoW test chain, instead of removing it.</td>
 <td><a href="cmd-devp2p-internal-ethtest-chain_test-go/">view</a></td>
 </tr>
 <tr>
@@ -1530,6 +1538,12 @@
 </thead>
 <tbody>
 <tr>
+<td><code>cmd/utils/flags_etc_test.go</code></td>
+<td>NEW</td>
+<td style="text-align: right;">+57 -0</td>
+<td>🧪 test: The default block gas limit per network, and the flag's precedence.</td>
+</tr>
+<tr>
 <td><code>consensus/ethash/rewards_etc.go</code></td>
 <td>NEW</td>
 <td style="text-align: right;">+44 -0</td>
@@ -1539,7 +1553,7 @@
 <td><code>internal/traceapi/api.go</code></td>
 <td>MOD</td>
 <td style="text-align: right;">+3 -0</td>
-<td>🐛 fix: Upstream's new trace API hardcodes the 5/3/2 block rewards; on a config with ECIP-1017 eras the reward traces come from ecip1017RewardTraces.</td>
+<td>🐛 fix: On a config with ECIP-1017 eras, the block reward traces of the new trace API come from ecip1017RewardTraces.</td>
 </tr>
 <tr>
 <td><code>internal/traceapi/api_etc.go</code></td>
@@ -1605,7 +1619,7 @@
 </details>
 
 <details>
-<summary>143 identical patches</summary>
+<summary>142 identical patches</summary>
 <ul>
 <li><code>.gitignore</code></li>
 <li><code>build/ci.go</code></li>
@@ -1628,7 +1642,6 @@
 <li><code>cmd/geth/main_pow.go</code></li>
 <li><code>cmd/geth/misccmd_pow.go</code></li>
 <li><code>cmd/utils/cmd.go</code></li>
-<li><code>cmd/utils/flags_etc.go</code></li>
 <li><code>cmd/utils/history_etc_test.go</code></li>
 <li><code>consensus/etc/difficulty_bomb_etc_test.go</code></li>
 <li><code>consensus/etc/difficulty_parity_etc_test.go</code></li>

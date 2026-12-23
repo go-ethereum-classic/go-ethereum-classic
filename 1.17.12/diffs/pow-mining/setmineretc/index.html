@@ -1231,7 +1231,7 @@
 <tbody>
 <tr>
 <td>File</td>
-<td><a href="https://github.com/go-ethereum-classic/go-ethereum-classic/blob/etc/v1.17.12-full-node/cmd/utils/flags_etc.go#L232-L243"><code>flags_etc.go</code></a></td>
+<td><a href="https://github.com/go-ethereum-classic/go-ethereum-classic/blob/etc/v1.17.12-full-node/cmd/utils/flags_etc.go#L232-L249"><code>flags_etc.go</code></a></td>
 </tr>
 <tr>
 <td>Symbol</td>
@@ -1257,7 +1257,13 @@
 <a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">IsSet</span><span class="p">(</span><span class="nx">MinerNoVerifyFlag</span><span class="p">.</span><span class="nx">Name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 <a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a><span class="w">        </span><span class="nx">cfg</span><span class="p">.</span><span class="nx">Noverify</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Bool</span><span class="p">(</span><span class="nx">MinerNoVerifyFlag</span><span class="p">.</span><span class="nx">Name</span><span class="p">)</span>
 <a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a><span class="w">    </span><span class="p">}</span>
-<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="p">}</span>
+<a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="nx">ctx</span><span class="p">.</span><span class="nx">IsSet</span><span class="p">(</span><span class="nx">MinerGasLimitFlag</span><span class="p">.</span><span class="nx">Name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a><span class="w">        </span><span class="c1">// For classic and mordor chains, maintain the gas limit at 8M</span>
+<a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Bool</span><span class="p">(</span><span class="nx">ClassicFlag</span><span class="p">.</span><span class="nx">Name</span><span class="p">)</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="nx">ctx</span><span class="p">.</span><span class="nx">Bool</span><span class="p">(</span><span class="nx">MordorFlag</span><span class="p">.</span><span class="nx">Name</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="w">            </span><span class="nx">cfg</span><span class="p">.</span><span class="nx">GasCeil</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8000000</span>
+<a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a><span class="w">        </span><span class="p">}</span>
+<a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="w">    </span><span class="p">}</span>
+<a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="p">}</span>
 </code></pre></div>
 <p><a href="../../../subsystem-cli-config-and-genesis/">← CLI, Config &amp; Genesis</a></p>
 
